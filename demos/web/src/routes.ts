@@ -4,6 +4,7 @@ import { AssistantPage } from "./pages/AssistantPage";
 import { ContextPage } from "./pages/ContextPage";
 import { EvalsPage } from "./pages/EvalsPage";
 import { GuardrailsPage } from "./pages/GuardrailsPage";
+import { NpcPage } from "./pages/NpcPage";
 import { ProvidersPage } from "./pages/ProvidersPage";
 import { RagPage } from "./pages/RagPage";
 import { StructuredPage } from "./pages/StructuredPage";
@@ -31,4 +32,5 @@ export const ROUTES: readonly RouteDef[] = [
   { id: "guardrails", hash: "#/guardrails", titleKey: "guardTitle", navKey: "navGuard", component: GuardrailsPage },
   { id: "vision", hash: "#/vision", titleKey: "visionTitle", navKey: "navVision", component: VisionPage },
   { id: "assistant", hash: "#/assistant", titleKey: "assistantTitle", navKey: "assistantNav", component: AssistantPage },
+  { id: "npc", hash: "#/npc", titleKey: "npcTitle", navKey: "npcNav", component: NpcPage },
 ];

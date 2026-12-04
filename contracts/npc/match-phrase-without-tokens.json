@@ -1,0 +1,11 @@
+{
+  "name": "match-phrase-without-tokens",
+  "setup": {
+    "kind": "match",
+    "phrase": "¿?",
+    "text": "¿?"
+  },
+  "expect": {
+    "matches": false
+  }
+}

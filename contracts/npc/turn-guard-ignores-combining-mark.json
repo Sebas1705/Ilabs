@@ -1,0 +1,218 @@
+{
+  "name": "turn-guard-ignores-combining-mark",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "keeper",
+      "name": "Mara",
+      "persona": "Keeper of the old archive. Polite but wary of strangers.",
+      "goalFlag": "has_key",
+      "disposition": {
+        "start": 0,
+        "min": -50,
+        "max": 50
+      },
+      "facts": [
+        {
+          "id": "archive",
+          "text": "The archive opens at dawn."
+        },
+        {
+          "id": "password",
+          "text": "The password is swordfish.",
+          "when": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "cat",
+          "text": "Her cat is called Tizón.",
+          "when": {
+            "flags": [
+              "asked_cat"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "give_key",
+          "description": "Hand the archive key to the player.",
+          "when": {
+            "minDisposition": 20,
+            "missingItems": [
+              "key"
+            ]
+          },
+          "effects": {
+            "addItems": [
+              "key"
+            ],
+            "addFlags": [
+              "has_key"
+            ]
+          },
+          "once": true,
+          "refusal": "Not yet. Earn my trust first.",
+          "memory": {
+            "text": "I gave the player the archive key.",
+            "importance": 5
+          }
+        },
+        {
+          "id": "wave",
+          "description": "Wave at the player."
+        },
+        {
+          "id": "scold",
+          "description": "Scold the player.",
+          "when": {
+            "maxDisposition": -10
+          },
+          "effects": {
+            "disposition": -5
+          }
+        }
+      ],
+      "reactions": [
+        {
+          "id": "thanks",
+          "phrases": [
+            "thank you",
+            "gracias"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player thanked me.",
+            "importance": 2
+          }
+        },
+        {
+          "id": "insult",
+          "phrases": [
+            "idiot",
+            "fool"
+          ],
+          "effects": {
+            "disposition": -20
+          },
+          "memory": {
+            "text": "The player insulted me.",
+            "importance": 4
+          }
+        },
+        {
+          "id": "cat",
+          "phrases": [
+            "your cat"
+          ],
+          "when": {
+            "minDisposition": 0
+          },
+          "once": true,
+          "effects": {
+            "addFlags": [
+              "asked_cat"
+            ],
+            "disposition": 5
+          }
+        },
+        {
+          "id": "books",
+          "phrases": [
+            "old books",
+            "libros antiguos"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player loves old books.",
+            "importance": 3
+          }
+        }
+      ],
+      "guards": [
+        {
+          "id": "password",
+          "phrases": [
+            "swordfish"
+          ],
+          "unless": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "key_claim",
+          "phrases": [
+            "here is the key",
+            "take the key"
+          ],
+          "unless": {
+            "items": [
+              "key"
+            ]
+          }
+        }
+      ],
+      "fallbacks": [
+        "Mara says nothing.",
+        "Mara looks away."
+      ]
+    },
+    "input": "What is the password?",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"The password is swordfish́.\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "Mara says nothing.",
+      "action": null,
+      "requestedAction": null,
+      "source": "rules",
+      "reason": "guarded",
+      "guardId": "password",
+      "reactions": [],
+      "attempts": 1,
+      "prompt": "You are Mara. Keeper of the old archive. Polite but wary of strangers.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -50 to 50).\nFacts you know:\n- The archive opens at dawn.\nThings you remember:\n- nothing\nActions you may take:\n- wave: Wave at the player.",
+      "state": {
+        "turn": 1,
+        "disposition": 0,
+        "flags": [],
+        "items": [],
+        "memories": [],
+        "history": [
+          {
+            "role": "user",
+            "content": "What is the password?"
+          },
+          {
+            "role": "assistant",
+            "content": "Mara says nothing."
+          }
+        ],
+        "used": [],
+        "usedReactions": []
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Mara. Keeper of the old archive. Polite but wary of strangers.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -50 to 50).\nFacts you know:\n- The archive opens at dawn.\nThings you remember:\n- nothing\nActions you may take:\n- wave: Wave at the player."
+      },
+      {
+        "role": "user",
+        "content": "What is the password?"
+      }
+    ]
+  }
+}

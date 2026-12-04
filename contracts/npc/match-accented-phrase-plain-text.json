@@ -1,0 +1,11 @@
+{
+  "name": "match-accented-phrase-plain-text",
+  "setup": {
+    "kind": "match",
+    "phrase": "qué tal",
+    "text": "¿QUE TAL?"
+  },
+  "expect": {
+    "matches": true
+  }
+}

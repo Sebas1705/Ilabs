@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Only the Assistant screen uses the network, and only when the user picks a gateway backend. -->
+    <!-- Only the Assistant and NPC screens use the network, and only when the user picks a gateway or Ollama backend. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application

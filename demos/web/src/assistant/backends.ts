@@ -118,6 +118,8 @@ export type EndpointCheck = "empty" | "invalid" | "ok";
 
 /** Hosts that may use plain `http://` (development only). */
 const DEV_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "10.0.2.2"]);
+/** The plain `http://` hosts of the NPC page's Ollama endpoint on the web (the emulator host 10.0.2.2 is Android only). */
+export const OLLAMA_WEB_DEV_HOSTS: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const DNS_LABEL = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
@@ -136,11 +138,11 @@ function validHost(host: string): boolean {
 
 /**
  * The one endpoint rule of both demos (the Android twin follows it to the letter): the scheme is case-insensitive;
- * `https://` takes any valid host, `http://` only `localhost`, `127.0.0.1` and `10.0.2.2`. A host is a DNS name
+ * `https://` takes any valid host, `http://` only `localhost`, `127.0.0.1` and `10.0.2.2` (or the given `devHosts`). A host is a DNS name
  * (letters, digits, hyphens and dots), a dotted-quad IPv4 or a bracketed IPv6. The port is optional (1 to 65535);
  * userinfo, query and fragment are not allowed; trailing slashes are trimmed later by the provider.
  */
-export function checkEndpoint(raw: string): EndpointCheck {
+export function checkEndpoint(raw: string, devHosts: ReadonlySet<string> = DEV_HOSTS): EndpointCheck {
   const value = raw.trim();
   if (value === "") return "empty";
   const m = ENDPOINT_SHAPE.exec(value);
@@ -151,11 +153,19 @@ export function checkEndpoint(raw: string): EndpointCheck {
   if (host === "" || !validHost(host)) return "invalid";
   if (port !== undefined && (port === "" || port.length > 5 || Number(port) < 1 || Number(port) > 65535)) return "invalid";
   if (scheme === "https") return "ok";
-  return DEV_HOSTS.has(host.toLowerCase()) ? "ok" : "invalid";
+  return devHosts.has(host.toLowerCase()) ? "ok" : "invalid";
 }
 
 /** The most the transport reads from a reply, in bytes. */
 export const MAX_BODY_BYTES = 1_048_576;
+
+/** Thrown by `readCapped` when a reply is larger than `MAX_BODY_BYTES`. */
+export class ReplyTooLargeError extends Error {
+  constructor() {
+    super("reply too large");
+    this.name = "ReplyTooLargeError";
+  }
+}
 
 /** An `HttpTransport` that also takes the signal of the caller: aborting it aborts the request in flight. */
 export type SignalTransport = (req: HttpRequest, signal?: AbortSignal) => Promise<HttpResponse>;
@@ -171,11 +181,11 @@ function timeoutSignal(ms: number): AbortSignal {
  * Reads at most `MAX_BODY_BYTES` of a reply, cancelling the stream as soon as it goes over. The bytes are decoded
  * with `ignoreBOM` so a leading BOM stays in the text (the gateway contract treats it as a failure).
  */
-async function readCapped(res: Response): Promise<string> {
+export async function readCapped(res: Response): Promise<string> {
   const declared = Number(res.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
     await res.body?.cancel().catch(() => undefined);
-    throw new Error("reply too large");
+    throw new ReplyTooLargeError();
   }
   if (res.body === null) return "";
   const reader = res.body.getReader();
@@ -187,7 +197,7 @@ async function readCapped(res: Response): Promise<string> {
     total += value.byteLength;
     if (total > MAX_BODY_BYTES) {
       await reader.cancel().catch(() => undefined);
-      throw new Error("reply too large");
+      throw new ReplyTooLargeError();
     }
     chunks.push(value);
   }

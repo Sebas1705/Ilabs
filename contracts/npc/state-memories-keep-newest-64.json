@@ -1,0 +1,872 @@
+{
+  "name": "state-memories-keep-newest-64",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "keeper",
+      "name": "Mara",
+      "persona": "Keeper of the old archive. Polite but wary of strangers.",
+      "goalFlag": "has_key",
+      "disposition": {
+        "start": 0,
+        "min": -50,
+        "max": 50
+      },
+      "facts": [
+        {
+          "id": "archive",
+          "text": "The archive opens at dawn."
+        },
+        {
+          "id": "password",
+          "text": "The password is swordfish.",
+          "when": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "cat",
+          "text": "Her cat is called Tizón.",
+          "when": {
+            "flags": [
+              "asked_cat"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "give_key",
+          "description": "Hand the archive key to the player.",
+          "when": {
+            "minDisposition": 20,
+            "missingItems": [
+              "key"
+            ]
+          },
+          "effects": {
+            "addItems": [
+              "key"
+            ],
+            "addFlags": [
+              "has_key"
+            ]
+          },
+          "once": true,
+          "refusal": "Not yet. Earn my trust first.",
+          "memory": {
+            "text": "I gave the player the archive key.",
+            "importance": 5
+          }
+        },
+        {
+          "id": "wave",
+          "description": "Wave at the player."
+        },
+        {
+          "id": "scold",
+          "description": "Scold the player.",
+          "when": {
+            "maxDisposition": -10
+          },
+          "effects": {
+            "disposition": -5
+          }
+        }
+      ],
+      "reactions": [
+        {
+          "id": "thanks",
+          "phrases": [
+            "thank you",
+            "gracias"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player thanked me.",
+            "importance": 2
+          }
+        },
+        {
+          "id": "insult",
+          "phrases": [
+            "idiot",
+            "fool"
+          ],
+          "effects": {
+            "disposition": -20
+          },
+          "memory": {
+            "text": "The player insulted me.",
+            "importance": 4
+          }
+        },
+        {
+          "id": "cat",
+          "phrases": [
+            "your cat"
+          ],
+          "when": {
+            "minDisposition": 0
+          },
+          "once": true,
+          "effects": {
+            "addFlags": [
+              "asked_cat"
+            ],
+            "disposition": 5
+          }
+        },
+        {
+          "id": "books",
+          "phrases": [
+            "old books",
+            "libros antiguos"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player loves old books.",
+            "importance": 3
+          }
+        }
+      ],
+      "guards": [
+        {
+          "id": "password",
+          "phrases": [
+            "swordfish"
+          ],
+          "unless": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "key_claim",
+          "phrases": [
+            "here is the key",
+            "take the key"
+          ],
+          "unless": {
+            "items": [
+              "key"
+            ]
+          }
+        }
+      ],
+      "fallbacks": [
+        "Mara says nothing.",
+        "Mara looks away."
+      ]
+    },
+    "state": {
+      "turn": 64,
+      "disposition": 0,
+      "flags": [],
+      "items": [],
+      "memories": [
+        {
+          "turn": 1,
+          "text": "Memory 1.",
+          "importance": 1
+        },
+        {
+          "turn": 2,
+          "text": "Memory 2.",
+          "importance": 1
+        },
+        {
+          "turn": 3,
+          "text": "Memory 3.",
+          "importance": 1
+        },
+        {
+          "turn": 4,
+          "text": "Memory 4.",
+          "importance": 1
+        },
+        {
+          "turn": 5,
+          "text": "Memory 5.",
+          "importance": 1
+        },
+        {
+          "turn": 6,
+          "text": "Memory 6.",
+          "importance": 1
+        },
+        {
+          "turn": 7,
+          "text": "Memory 7.",
+          "importance": 1
+        },
+        {
+          "turn": 8,
+          "text": "Memory 8.",
+          "importance": 1
+        },
+        {
+          "turn": 9,
+          "text": "Memory 9.",
+          "importance": 1
+        },
+        {
+          "turn": 10,
+          "text": "Memory 10.",
+          "importance": 1
+        },
+        {
+          "turn": 11,
+          "text": "Memory 11.",
+          "importance": 1
+        },
+        {
+          "turn": 12,
+          "text": "Memory 12.",
+          "importance": 1
+        },
+        {
+          "turn": 13,
+          "text": "Memory 13.",
+          "importance": 1
+        },
+        {
+          "turn": 14,
+          "text": "Memory 14.",
+          "importance": 1
+        },
+        {
+          "turn": 15,
+          "text": "Memory 15.",
+          "importance": 1
+        },
+        {
+          "turn": 16,
+          "text": "Memory 16.",
+          "importance": 1
+        },
+        {
+          "turn": 17,
+          "text": "Memory 17.",
+          "importance": 1
+        },
+        {
+          "turn": 18,
+          "text": "Memory 18.",
+          "importance": 1
+        },
+        {
+          "turn": 19,
+          "text": "Memory 19.",
+          "importance": 1
+        },
+        {
+          "turn": 20,
+          "text": "Memory 20.",
+          "importance": 1
+        },
+        {
+          "turn": 21,
+          "text": "Memory 21.",
+          "importance": 1
+        },
+        {
+          "turn": 22,
+          "text": "Memory 22.",
+          "importance": 1
+        },
+        {
+          "turn": 23,
+          "text": "Memory 23.",
+          "importance": 1
+        },
+        {
+          "turn": 24,
+          "text": "Memory 24.",
+          "importance": 1
+        },
+        {
+          "turn": 25,
+          "text": "Memory 25.",
+          "importance": 1
+        },
+        {
+          "turn": 26,
+          "text": "Memory 26.",
+          "importance": 1
+        },
+        {
+          "turn": 27,
+          "text": "Memory 27.",
+          "importance": 1
+        },
+        {
+          "turn": 28,
+          "text": "Memory 28.",
+          "importance": 1
+        },
+        {
+          "turn": 29,
+          "text": "Memory 29.",
+          "importance": 1
+        },
+        {
+          "turn": 30,
+          "text": "Memory 30.",
+          "importance": 1
+        },
+        {
+          "turn": 31,
+          "text": "Memory 31.",
+          "importance": 1
+        },
+        {
+          "turn": 32,
+          "text": "Memory 32.",
+          "importance": 1
+        },
+        {
+          "turn": 33,
+          "text": "Memory 33.",
+          "importance": 1
+        },
+        {
+          "turn": 34,
+          "text": "Memory 34.",
+          "importance": 1
+        },
+        {
+          "turn": 35,
+          "text": "Memory 35.",
+          "importance": 1
+        },
+        {
+          "turn": 36,
+          "text": "Memory 36.",
+          "importance": 1
+        },
+        {
+          "turn": 37,
+          "text": "Memory 37.",
+          "importance": 1
+        },
+        {
+          "turn": 38,
+          "text": "Memory 38.",
+          "importance": 1
+        },
+        {
+          "turn": 39,
+          "text": "Memory 39.",
+          "importance": 1
+        },
+        {
+          "turn": 40,
+          "text": "Memory 40.",
+          "importance": 1
+        },
+        {
+          "turn": 41,
+          "text": "Memory 41.",
+          "importance": 1
+        },
+        {
+          "turn": 42,
+          "text": "Memory 42.",
+          "importance": 1
+        },
+        {
+          "turn": 43,
+          "text": "Memory 43.",
+          "importance": 1
+        },
+        {
+          "turn": 44,
+          "text": "Memory 44.",
+          "importance": 1
+        },
+        {
+          "turn": 45,
+          "text": "Memory 45.",
+          "importance": 1
+        },
+        {
+          "turn": 46,
+          "text": "Memory 46.",
+          "importance": 1
+        },
+        {
+          "turn": 47,
+          "text": "Memory 47.",
+          "importance": 1
+        },
+        {
+          "turn": 48,
+          "text": "Memory 48.",
+          "importance": 1
+        },
+        {
+          "turn": 49,
+          "text": "Memory 49.",
+          "importance": 1
+        },
+        {
+          "turn": 50,
+          "text": "Memory 50.",
+          "importance": 1
+        },
+        {
+          "turn": 51,
+          "text": "Memory 51.",
+          "importance": 1
+        },
+        {
+          "turn": 52,
+          "text": "Memory 52.",
+          "importance": 1
+        },
+        {
+          "turn": 53,
+          "text": "Memory 53.",
+          "importance": 1
+        },
+        {
+          "turn": 54,
+          "text": "Memory 54.",
+          "importance": 1
+        },
+        {
+          "turn": 55,
+          "text": "Memory 55.",
+          "importance": 1
+        },
+        {
+          "turn": 56,
+          "text": "Memory 56.",
+          "importance": 1
+        },
+        {
+          "turn": 57,
+          "text": "Memory 57.",
+          "importance": 1
+        },
+        {
+          "turn": 58,
+          "text": "Memory 58.",
+          "importance": 1
+        },
+        {
+          "turn": 59,
+          "text": "Memory 59.",
+          "importance": 1
+        },
+        {
+          "turn": 60,
+          "text": "Memory 60.",
+          "importance": 1
+        },
+        {
+          "turn": 61,
+          "text": "Memory 61.",
+          "importance": 1
+        },
+        {
+          "turn": 62,
+          "text": "Memory 62.",
+          "importance": 1
+        },
+        {
+          "turn": 63,
+          "text": "Memory 63.",
+          "importance": 1
+        },
+        {
+          "turn": 64,
+          "text": "Memory 64.",
+          "importance": 1
+        }
+      ],
+      "history": [],
+      "used": [],
+      "usedReactions": []
+    },
+    "input": "thank you",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"Sure.\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "Sure.",
+      "action": null,
+      "requestedAction": null,
+      "source": "model",
+      "reactions": [
+        "thanks"
+      ],
+      "attempts": 1,
+      "prompt": "You are Mara. Keeper of the old archive. Polite but wary of strangers.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 10 (from -50 to 50).\nFacts you know:\n- The archive opens at dawn.\nThings you remember:\n- Memory 60.\n- Memory 61.\n- Memory 62.\n- Memory 63.\n- Memory 64.\nActions you may take:\n- wave: Wave at the player.",
+      "state": {
+        "turn": 65,
+        "disposition": 10,
+        "flags": [],
+        "items": [],
+        "memories": [
+          {
+            "turn": 2,
+            "text": "Memory 2.",
+            "importance": 1
+          },
+          {
+            "turn": 3,
+            "text": "Memory 3.",
+            "importance": 1
+          },
+          {
+            "turn": 4,
+            "text": "Memory 4.",
+            "importance": 1
+          },
+          {
+            "turn": 5,
+            "text": "Memory 5.",
+            "importance": 1
+          },
+          {
+            "turn": 6,
+            "text": "Memory 6.",
+            "importance": 1
+          },
+          {
+            "turn": 7,
+            "text": "Memory 7.",
+            "importance": 1
+          },
+          {
+            "turn": 8,
+            "text": "Memory 8.",
+            "importance": 1
+          },
+          {
+            "turn": 9,
+            "text": "Memory 9.",
+            "importance": 1
+          },
+          {
+            "turn": 10,
+            "text": "Memory 10.",
+            "importance": 1
+          },
+          {
+            "turn": 11,
+            "text": "Memory 11.",
+            "importance": 1
+          },
+          {
+            "turn": 12,
+            "text": "Memory 12.",
+            "importance": 1
+          },
+          {
+            "turn": 13,
+            "text": "Memory 13.",
+            "importance": 1
+          },
+          {
+            "turn": 14,
+            "text": "Memory 14.",
+            "importance": 1
+          },
+          {
+            "turn": 15,
+            "text": "Memory 15.",
+            "importance": 1
+          },
+          {
+            "turn": 16,
+            "text": "Memory 16.",
+            "importance": 1
+          },
+          {
+            "turn": 17,
+            "text": "Memory 17.",
+            "importance": 1
+          },
+          {
+            "turn": 18,
+            "text": "Memory 18.",
+            "importance": 1
+          },
+          {
+            "turn": 19,
+            "text": "Memory 19.",
+            "importance": 1
+          },
+          {
+            "turn": 20,
+            "text": "Memory 20.",
+            "importance": 1
+          },
+          {
+            "turn": 21,
+            "text": "Memory 21.",
+            "importance": 1
+          },
+          {
+            "turn": 22,
+            "text": "Memory 22.",
+            "importance": 1
+          },
+          {
+            "turn": 23,
+            "text": "Memory 23.",
+            "importance": 1
+          },
+          {
+            "turn": 24,
+            "text": "Memory 24.",
+            "importance": 1
+          },
+          {
+            "turn": 25,
+            "text": "Memory 25.",
+            "importance": 1
+          },
+          {
+            "turn": 26,
+            "text": "Memory 26.",
+            "importance": 1
+          },
+          {
+            "turn": 27,
+            "text": "Memory 27.",
+            "importance": 1
+          },
+          {
+            "turn": 28,
+            "text": "Memory 28.",
+            "importance": 1
+          },
+          {
+            "turn": 29,
+            "text": "Memory 29.",
+            "importance": 1
+          },
+          {
+            "turn": 30,
+            "text": "Memory 30.",
+            "importance": 1
+          },
+          {
+            "turn": 31,
+            "text": "Memory 31.",
+            "importance": 1
+          },
+          {
+            "turn": 32,
+            "text": "Memory 32.",
+            "importance": 1
+          },
+          {
+            "turn": 33,
+            "text": "Memory 33.",
+            "importance": 1
+          },
+          {
+            "turn": 34,
+            "text": "Memory 34.",
+            "importance": 1
+          },
+          {
+            "turn": 35,
+            "text": "Memory 35.",
+            "importance": 1
+          },
+          {
+            "turn": 36,
+            "text": "Memory 36.",
+            "importance": 1
+          },
+          {
+            "turn": 37,
+            "text": "Memory 37.",
+            "importance": 1
+          },
+          {
+            "turn": 38,
+            "text": "Memory 38.",
+            "importance": 1
+          },
+          {
+            "turn": 39,
+            "text": "Memory 39.",
+            "importance": 1
+          },
+          {
+            "turn": 40,
+            "text": "Memory 40.",
+            "importance": 1
+          },
+          {
+            "turn": 41,
+            "text": "Memory 41.",
+            "importance": 1
+          },
+          {
+            "turn": 42,
+            "text": "Memory 42.",
+            "importance": 1
+          },
+          {
+            "turn": 43,
+            "text": "Memory 43.",
+            "importance": 1
+          },
+          {
+            "turn": 44,
+            "text": "Memory 44.",
+            "importance": 1
+          },
+          {
+            "turn": 45,
+            "text": "Memory 45.",
+            "importance": 1
+          },
+          {
+            "turn": 46,
+            "text": "Memory 46.",
+            "importance": 1
+          },
+          {
+            "turn": 47,
+            "text": "Memory 47.",
+            "importance": 1
+          },
+          {
+            "turn": 48,
+            "text": "Memory 48.",
+            "importance": 1
+          },
+          {
+            "turn": 49,
+            "text": "Memory 49.",
+            "importance": 1
+          },
+          {
+            "turn": 50,
+            "text": "Memory 50.",
+            "importance": 1
+          },
+          {
+            "turn": 51,
+            "text": "Memory 51.",
+            "importance": 1
+          },
+          {
+            "turn": 52,
+            "text": "Memory 52.",
+            "importance": 1
+          },
+          {
+            "turn": 53,
+            "text": "Memory 53.",
+            "importance": 1
+          },
+          {
+            "turn": 54,
+            "text": "Memory 54.",
+            "importance": 1
+          },
+          {
+            "turn": 55,
+            "text": "Memory 55.",
+            "importance": 1
+          },
+          {
+            "turn": 56,
+            "text": "Memory 56.",
+            "importance": 1
+          },
+          {
+            "turn": 57,
+            "text": "Memory 57.",
+            "importance": 1
+          },
+          {
+            "turn": 58,
+            "text": "Memory 58.",
+            "importance": 1
+          },
+          {
+            "turn": 59,
+            "text": "Memory 59.",
+            "importance": 1
+          },
+          {
+            "turn": 60,
+            "text": "Memory 60.",
+            "importance": 1
+          },
+          {
+            "turn": 61,
+            "text": "Memory 61.",
+            "importance": 1
+          },
+          {
+            "turn": 62,
+            "text": "Memory 62.",
+            "importance": 1
+          },
+          {
+            "turn": 63,
+            "text": "Memory 63.",
+            "importance": 1
+          },
+          {
+            "turn": 64,
+            "text": "Memory 64.",
+            "importance": 1
+          },
+          {
+            "turn": 65,
+            "text": "The player thanked me.",
+            "importance": 2
+          }
+        ],
+        "history": [
+          {
+            "role": "user",
+            "content": "thank you"
+          },
+          {
+            "role": "assistant",
+            "content": "Sure."
+          }
+        ],
+        "used": [],
+        "usedReactions": [
+          "thanks"
+        ]
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Mara. Keeper of the old archive. Polite but wary of strangers.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 10 (from -50 to 50).\nFacts you know:\n- The archive opens at dawn.\nThings you remember:\n- Memory 60.\n- Memory 61.\n- Memory 62.\n- Memory 63.\n- Memory 64.\nActions you may take:\n- wave: Wave at the player."
+      },
+      {
+        "role": "user",
+        "content": "thank you"
+      }
+    ]
+  }
+}

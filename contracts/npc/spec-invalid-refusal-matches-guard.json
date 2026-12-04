@@ -1,0 +1,42 @@
+{
+  "name": "spec-invalid-refusal-matches-guard",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [
+        {
+          "id": "a",
+          "description": "D.",
+          "refusal": "You will not get The Key."
+        }
+      ],
+      "reactions": [],
+      "guards": [
+        {
+          "id": "g",
+          "phrases": [
+            "the key"
+          ],
+          "unless": {}
+        }
+      ],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

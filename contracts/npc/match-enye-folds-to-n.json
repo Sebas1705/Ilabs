@@ -1,0 +1,11 @@
+{
+  "name": "match-enye-folds-to-n",
+  "setup": {
+    "kind": "match",
+    "phrase": "señora",
+    "text": "Buenas, senora."
+  },
+  "expect": {
+    "matches": true
+  }
+}

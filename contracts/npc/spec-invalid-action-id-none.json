@@ -1,0 +1,33 @@
+{
+  "name": "spec-invalid-action-id-none",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [
+        {
+          "id": "none",
+          "description": "Do nothing."
+        }
+      ],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

@@ -93,6 +93,39 @@ val copyVisionAssets = tasks.register<CopyVisionAssetsTask>("copyVisionAssets") 
     assetsDir.set(rootProject.layout.projectDirectory.dir("demos/vision-assets"))
 }
 
+/**
+ * Copies the shared NPC scene (the JSON files of `demos/npc-scene`: both specs, the scripted model and the scenarios) into the app
+ * assets as `npc-scene/`, so the screen reads the very files the web page and `expected.json` use; nothing is copied by hand.
+ */
+@CacheableTask
+abstract class CopyNpcSceneTask : DefaultTask() {
+    @get:Internal
+    abstract val sceneDir: DirectoryProperty
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    val sceneFiles: FileTree
+        get() = sceneDir.asFileTree.matching { include("*.json") }
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @get:Inject
+    abstract val fs: FileSystemOperations
+
+    @TaskAction
+    fun copy() {
+        fs.sync {
+            from(sceneDir) { include("*.json") }
+            into(output.dir("npc-scene"))
+        }
+    }
+}
+
+val copyNpcScene = tasks.register<CopyNpcSceneTask>("copyNpcScene") {
+    sceneDir.set(rootProject.layout.projectDirectory.dir("demos/npc-scene"))
+}
+
 android {
     namespace = "es.sebas1705.ilabs.demo"
     compileSdk = 37
@@ -119,6 +152,7 @@ androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyContracts, CopyContractsTask::output)
         variant.sources.assets?.addGeneratedSourceDirectory(copyVisionAssets, CopyVisionAssetsTask::output)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyNpcScene, CopyNpcSceneTask::output)
     }
 }
 
@@ -130,6 +164,7 @@ dependencies {
     implementation(project(":modules:rag-kotlin"))
     implementation(project(":modules:guardrails-kotlin"))
     implementation(project(":modules:vision-kotlin"))
+    implementation(project(":modules:npc-kotlin"))
     implementation(libs.litert)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
@@ -143,4 +178,11 @@ dependencies {
 
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+// The unit tests read demos/npc-scene directly (the scene, the scripted model and expected.json): a data-only edit reruns them.
+tasks.withType<Test>().configureEach {
+    inputs.files(rootProject.fileTree("demos/npc-scene") { include("*.json") })
+        .withPropertyName("npcScene")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }

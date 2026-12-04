@@ -48,4 +48,7 @@ project(":modules:guardrails-kotlin").projectDir = file("modules/guardrails/kotl
 include(":modules:vision-kotlin")
 project(":modules:vision-kotlin").projectDir = file("modules/vision/kotlin")
 
+include(":modules:npc-kotlin")
+project(":modules:npc-kotlin").projectDir = file("modules/npc/kotlin")
+
 include(":demos:android")

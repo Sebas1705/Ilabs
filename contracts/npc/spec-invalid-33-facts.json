@@ -1,0 +1,161 @@
+{
+  "name": "spec-invalid-33-facts",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [
+        {
+          "id": "f0",
+          "text": "T."
+        },
+        {
+          "id": "f1",
+          "text": "T."
+        },
+        {
+          "id": "f2",
+          "text": "T."
+        },
+        {
+          "id": "f3",
+          "text": "T."
+        },
+        {
+          "id": "f4",
+          "text": "T."
+        },
+        {
+          "id": "f5",
+          "text": "T."
+        },
+        {
+          "id": "f6",
+          "text": "T."
+        },
+        {
+          "id": "f7",
+          "text": "T."
+        },
+        {
+          "id": "f8",
+          "text": "T."
+        },
+        {
+          "id": "f9",
+          "text": "T."
+        },
+        {
+          "id": "f10",
+          "text": "T."
+        },
+        {
+          "id": "f11",
+          "text": "T."
+        },
+        {
+          "id": "f12",
+          "text": "T."
+        },
+        {
+          "id": "f13",
+          "text": "T."
+        },
+        {
+          "id": "f14",
+          "text": "T."
+        },
+        {
+          "id": "f15",
+          "text": "T."
+        },
+        {
+          "id": "f16",
+          "text": "T."
+        },
+        {
+          "id": "f17",
+          "text": "T."
+        },
+        {
+          "id": "f18",
+          "text": "T."
+        },
+        {
+          "id": "f19",
+          "text": "T."
+        },
+        {
+          "id": "f20",
+          "text": "T."
+        },
+        {
+          "id": "f21",
+          "text": "T."
+        },
+        {
+          "id": "f22",
+          "text": "T."
+        },
+        {
+          "id": "f23",
+          "text": "T."
+        },
+        {
+          "id": "f24",
+          "text": "T."
+        },
+        {
+          "id": "f25",
+          "text": "T."
+        },
+        {
+          "id": "f26",
+          "text": "T."
+        },
+        {
+          "id": "f27",
+          "text": "T."
+        },
+        {
+          "id": "f28",
+          "text": "T."
+        },
+        {
+          "id": "f29",
+          "text": "T."
+        },
+        {
+          "id": "f30",
+          "text": "T."
+        },
+        {
+          "id": "f31",
+          "text": "T."
+        },
+        {
+          "id": "f32",
+          "text": "T."
+        }
+      ],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

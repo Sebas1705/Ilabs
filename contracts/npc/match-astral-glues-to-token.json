@@ -1,0 +1,11 @@
+{
+  "name": "match-astral-glues-to-token",
+  "setup": {
+    "kind": "match",
+    "phrase": "key",
+    "text": "key😀"
+  },
+  "expect": {
+    "matches": false
+  }
+}

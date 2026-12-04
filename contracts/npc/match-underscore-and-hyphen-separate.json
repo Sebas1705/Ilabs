@@ -1,0 +1,11 @@
+{
+  "name": "match-underscore-and-hyphen-separate",
+  "setup": {
+    "kind": "match",
+    "phrase": "buenos días",
+    "text": "buenos_dias-amiga"
+  },
+  "expect": {
+    "matches": true
+  }
+}

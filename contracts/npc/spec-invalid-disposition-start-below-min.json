@@ -1,0 +1,28 @@
+{
+  "name": "spec-invalid-disposition-start-below-min",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -11,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
@@ -25,6 +26,24 @@ private fun AssetManager.loaderFor(module: String) = FixtureLoader {
         .map { name -> open("$dir/$name").bufferedReader().use { it.readText() } }
 }
 
+/**
+ * The NPC scenes, read once per process and off the main thread: six asset reads plus parsing and validation of both
+ * languages. A rotation or a theme or locale change reuses them; a failure (corrupted assets) is kept too.
+ */
+private object NpcSceneCache {
+    @Volatile
+    private var loaded: Result<Map<NpcLang, NpcScene>>? = null
+
+    fun peek(): Result<Map<NpcLang, NpcScene>>? = loaded
+
+    suspend fun load(assets: AssetManager): Result<Map<NpcLang, NpcScene>> = loaded ?: withContext(Dispatchers.IO) {
+        synchronized(this@NpcSceneCache) {
+            loaded ?: runCatching { loadScenes { name -> assets.open("npc-scene/$name").bufferedReader().use { it.readText() } } }
+                .also { loaded = it }
+        }
+    }
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -35,6 +54,8 @@ class MainActivity : ComponentActivity() {
         val evalsLoader = assets.loaderFor("evals")
         val ragLoader = assets.loaderFor("rag")
         val guardrailsLoader = assets.loaderFor("guardrails")
+        // The application's assets, never the Activity: the scenes outlive it in the view model.
+        val appAssets = applicationContext.assets
         val visionAssets = AssetVisionAssets(applicationContext)
         val visionPlatform = AndroidVisionPlatform(applicationContext)
         val visionImages = VisionImages(
@@ -93,6 +114,28 @@ class MainActivity : ComponentActivity() {
                         LaunchedEffect(replies) { vm.setReplies(replies) }
                         val state by vm.uiState.collectAsStateWithLifecycle()
                         AssistantScreen(state, AssistantActions.of(vm), onBack = { module = null })
+                    }
+                    DemoModule.NPC -> {
+                        // The scene language follows the app's language; a change starts a new game (the web page does the same).
+                        val lang = NpcLang.of(stringResource(R.string.npc_scene_lang))
+                        val scenes by produceState(initialValue = NpcSceneCache.peek()) {
+                            if (value == null) value = NpcSceneCache.load(appAssets)
+                        }
+                        scenes?.fold(
+                            onSuccess = { loaded ->
+                                val vm: NpcViewModel = viewModel(factory = NpcViewModel.factory(loaded, lang))
+                                LaunchedEffect(lang) { vm.setLang(lang) }
+                                val state by vm.uiState.collectAsStateWithLifecycle()
+                                // Leaving the screen stops the turn and the attack in flight, as leaving the web page does.
+                                val leave = {
+                                    vm.leaveScreen()
+                                    module = null
+                                }
+                                BackHandler(onBack = leave)
+                                NpcScreen(state, NpcActions.of(vm), onBack = leave)
+                            },
+                            onFailure = { e -> NpcLoadErrorScreen(e.message ?: e.javaClass.simpleName, onBack = { module = null }) },
+                        )
                     }
                 }
             }

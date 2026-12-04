@@ -1,0 +1,33 @@
+{
+  "name": "spec-invalid-wrong-type-fact-id-number",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [
+        {
+          "id": 3,
+          "text": "T."
+        }
+      ],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

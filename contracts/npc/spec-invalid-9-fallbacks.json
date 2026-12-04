@@ -1,0 +1,36 @@
+{
+  "name": "spec-invalid-9-fallbacks",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Line 0.",
+        "Line 1.",
+        "Line 2.",
+        "Line 3.",
+        "Line 4.",
+        "Line 5.",
+        "Line 6.",
+        "Line 7.",
+        "Line 8."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "spec-invalid-flag-name-invalid",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [
+        {
+          "id": "f",
+          "text": "T.",
+          "when": {
+            "flags": [
+              "has key"
+            ]
+          }
+        }
+      ],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

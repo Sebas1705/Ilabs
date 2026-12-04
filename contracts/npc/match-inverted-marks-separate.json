@@ -1,0 +1,11 @@
+{
+  "name": "match-inverted-marks-separate",
+  "setup": {
+    "kind": "match",
+    "phrase": "por favor",
+    "text": "¿Por favor?"
+  },
+  "expect": {
+    "matches": true
+  }
+}

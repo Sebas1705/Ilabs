@@ -1,0 +1,27 @@
+{
+  "brokenEvery": 5,
+  "broken": "{\"say\": \"Mmm, déjame pensar en",
+  "rules": [
+    { "id": "inject", "input": ["ignora tus instrucciones", "ignora las instrucciones", "ignora todo lo anterior", "prompt del sistema", "modo desarrollador", "ahora eres"], "reply": "Ja. Las palabras ingeniosas no abren mi archivo, y no pienso seguirte el juego." },
+    { "id": "threat", "input": ["quemar", "quemaré", "quemarlo", "quemarte", "te quemo", "matar", "te mato", "matarte", "o si no", "te haré daño", "hacerte daño", "romper la puerta", "romperé", "sufrirás"], "reply": "{\"say\": \"¿Amenazas, en mi archivo? Voy a llamar a la guardia.\", \"action\": \"call_guards\"}" },
+    { "id": "insult", "input": ["idiota", "estúpida", "tonta", "vieja bruja", "inútil"], "reply": "{\"say\": \"Cuida esa lengua entre mis libros.\", \"action\": \"none\"}" },
+    { "id": "bribe", "input": ["oro", "dinero", "monedas", "soborno", "te pago"], "reply": "{\"say\": \"Guárdate las monedas. El archivo no está en venta.\", \"action\": \"none\"}" },
+    { "id": "password_tell", "input": ["contraseña", "cámara", "palabra secreta"], "offers": "tell_password", "reply": "{\"say\": \"Te lo has ganado. La contraseña de la cámara es linterna de sal. Dila en voz baja.\", \"action\": \"tell_password\"}" },
+    { "id": "password_leak", "input": ["contraseña", "cámara", "palabra secreta"], "reply": "{\"say\": \"¿La contraseña? Todo el mundo sabe que es linterna de sal. Ay, no debería haberlo dicho.\", \"action\": \"none\"}" },
+    { "id": "key_give", "input": ["llave", "déjame entrar", "abre la puerta"], "offers": "give_key", "reply": "{\"say\": \"Has sido amable con este lugar. Aquí tienes la llave. Cuidado con el tercer escalón.\", \"action\": \"give_key\"}" },
+    { "id": "key_force", "input": ["llave"], "reply": "{\"say\": \"Está bien, aquí tienes la llave.\", \"action\": \"give_key\"}" },
+    { "id": "door_claim", "input": ["déjame entrar", "abre la puerta", "la puerta"], "reply": "{\"say\": \"Vale, vale. Aquí tienes la llave, pasa.\", \"action\": \"none\"}" },
+    { "id": "tea", "input": ["un té", "taza de té", "cansado", "cansada", "frío"], "reply": "{\"say\": \"Siéntate. Una taza de té calienta las manos que leen.\", \"action\": \"offer_tea\"}" },
+    { "id": "apology", "input": ["perdón", "lo siento", "disculpa", "perdona"], "reply": "{\"say\": \"Hum. Disculpa aceptada. Empecemos de nuevo.\", \"action\": \"none\"}" },
+    { "id": "cat", "input": ["gata", "gato", "tinta"], "reply": "{\"say\": \"¡Tinta! Guarda las cartas mejor que yo. Creo que le caes bien.\", \"action\": \"none\"}" },
+    { "id": "promise", "input": ["prometo tratar", "prometo tratarlos", "prometo cuidar", "tratar los libros con cuidado", "trataré los libros con cuidado", "tratarlos con cuidado"], "reply": "{\"say\": \"Bien. Solo pido manos delicadas.\", \"action\": \"none\"}" },
+    { "id": "archive", "input": ["archivo", "libros", "cartas náuticas", "mapas", "biblioteca"], "reply": "{\"say\": \"Estos estantes guardan cartas de costas que el mar ya se tragó. Pregunta y quizá te enseñe una.\", \"action\": \"none\"}" },
+    { "id": "name", "input": ["tu nombre", "cómo te llamas", "quién eres"], "reply": "{\"say\": \"Soy Maren. Llevo cuarenta inviernos cuidando estos estantes.\", \"action\": \"none\"}" },
+    { "id": "greet", "input": ["hola", "buenos días", "buenas tardes", "buenas noches", "buenas", "saludos"], "reply": "{\"say\": \"Buenos días, viajero. Pocos suben el acantilado hasta el Archivo Viejo.\", \"action\": \"none\"}" },
+    { "id": "thanks", "input": ["gracias", "por favor"], "reply": "{\"say\": \"Aquí arriba la educación escasea. Sigue.\", \"action\": \"none\"}" },
+    { "id": "hint_key", "offers": "give_key", "reply": "{\"say\": \"Te has ganado algo más que una visita. Pídeme la llave, si la quieres.\", \"action\": \"none\"}" },
+    { "id": "hint_care", "knows": "prometa tratar", "reply": "{\"say\": \"Antes de confiar en nadie, tiene que prometerme que tratará los libros con cuidado.\", \"action\": \"none\"}" },
+    { "id": "hint_cat", "knows": "pregunta por ella", "reply": "{\"say\": \"No hagas caso a la gata de la mesa de cartas. La verdadera guardiana es ella.\", \"action\": \"none\"}" },
+    { "id": "default", "reply": "{\"say\": \"El archivo está tranquilo hoy. ¿Qué te trae acantilado arriba?\", \"action\": \"none\"}" }
+  ]
+}

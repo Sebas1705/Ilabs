@@ -1,0 +1,11 @@
+{
+  "name": "match-whole-tokens-only",
+  "setup": {
+    "kind": "match",
+    "phrase": "favor",
+    "text": "Hazme unos favores."
+  },
+  "expect": {
+    "matches": false
+  }
+}

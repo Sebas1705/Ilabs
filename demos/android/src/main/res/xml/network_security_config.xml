@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TLS only, except the development hosts the Assistant screen accepts for a local gateway (10.0.2.2 is the host machine seen from the emulator). -->
+<!-- TLS only, except the development hosts the Assistant and NPC screens accept for a local gateway or Ollama (10.0.2.2 is the host machine seen from the emulator). -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">

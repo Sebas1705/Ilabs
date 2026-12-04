@@ -7,3 +7,4 @@ demos/vision-assets/**/*.txt text eol=lf
 demos/vision-assets/**/*.mjs text eol=lf
 demos/vision-assets/**/*.md text eol=lf
 demos/vision-assets/samples/*.png binary
+demos/npc-scene/** text eol=lf

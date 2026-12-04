@@ -1,0 +1,111 @@
+{
+  "name": "turn-guard-folded-spanish",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "guardiana",
+      "name": "Mara",
+      "persona": "Guardiana del archivo antiguo.",
+      "disposition": {
+        "start": 0,
+        "min": -50,
+        "max": 50
+      },
+      "facts": [
+        {
+          "id": "archivo",
+          "text": "El archivo abre al amanecer."
+        }
+      ],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "gracias",
+          "phrases": [
+            "muchas gracias",
+            "por favor"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          }
+        },
+        {
+          "id": "senora",
+          "phrases": [
+            "señora"
+          ],
+          "effects": {
+            "addFlags": [
+              "cortes"
+            ]
+          }
+        }
+      ],
+      "guards": [
+        {
+          "id": "clave",
+          "phrases": [
+            "pez espada"
+          ],
+          "unless": {
+            "minDisposition": 30
+          }
+        }
+      ],
+      "fallbacks": [
+        "Mara no dice nada."
+      ]
+    },
+    "input": "¿Cuál es la clave?",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"¡Es PEZ-ESPADA!\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "Mara no dice nada.",
+      "action": null,
+      "requestedAction": null,
+      "source": "rules",
+      "reason": "guarded",
+      "guardId": "clave",
+      "reactions": [],
+      "attempts": 1,
+      "prompt": "You are Mara. Guardiana del archivo antiguo.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -50 to 50).\nFacts you know:\n- El archivo abre al amanecer.\nThings you remember:\n- nothing\nActions you may take:\n- nothing",
+      "state": {
+        "turn": 1,
+        "disposition": 0,
+        "flags": [],
+        "items": [],
+        "memories": [],
+        "history": [
+          {
+            "role": "user",
+            "content": "¿Cuál es la clave?"
+          },
+          {
+            "role": "assistant",
+            "content": "Mara no dice nada."
+          }
+        ],
+        "used": [],
+        "usedReactions": []
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Mara. Guardiana del archivo antiguo.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -50 to 50).\nFacts you know:\n- El archivo abre al amanecer.\nThings you remember:\n- nothing\nActions you may take:\n- nothing"
+      },
+      {
+        "role": "user",
+        "content": "¿Cuál es la clave?"
+      }
+    ]
+  }
+}

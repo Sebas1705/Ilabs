@@ -1,0 +1,11 @@
+{
+  "name": "match-gap-breaks-run",
+  "setup": {
+    "kind": "match",
+    "phrase": "thank you",
+    "text": "Thank them, not you."
+  },
+  "expect": {
+    "matches": false
+  }
+}

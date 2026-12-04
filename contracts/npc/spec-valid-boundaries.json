@@ -1,0 +1,204 @@
+{
+  "name": "spec-valid-boundaries",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_-",
+      "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "persona": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+      "disposition": {
+        "start": 100,
+        "min": -100,
+        "max": 100
+      },
+      "facts": [
+        {
+          "id": "f0",
+          "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        },
+        {
+          "id": "f1",
+          "text": "Fact 1."
+        },
+        {
+          "id": "f2",
+          "text": "Fact 2."
+        },
+        {
+          "id": "f3",
+          "text": "Fact 3."
+        },
+        {
+          "id": "f4",
+          "text": "Fact 4."
+        },
+        {
+          "id": "f5",
+          "text": "Fact 5."
+        },
+        {
+          "id": "f6",
+          "text": "Fact 6."
+        },
+        {
+          "id": "f7",
+          "text": "Fact 7."
+        },
+        {
+          "id": "f8",
+          "text": "Fact 8."
+        },
+        {
+          "id": "f9",
+          "text": "Fact 9."
+        },
+        {
+          "id": "f10",
+          "text": "Fact 10."
+        },
+        {
+          "id": "f11",
+          "text": "Fact 11."
+        },
+        {
+          "id": "f12",
+          "text": "Fact 12."
+        },
+        {
+          "id": "f13",
+          "text": "Fact 13."
+        },
+        {
+          "id": "f14",
+          "text": "Fact 14."
+        },
+        {
+          "id": "f15",
+          "text": "Fact 15."
+        },
+        {
+          "id": "f16",
+          "text": "Fact 16."
+        },
+        {
+          "id": "f17",
+          "text": "Fact 17."
+        },
+        {
+          "id": "f18",
+          "text": "Fact 18."
+        },
+        {
+          "id": "f19",
+          "text": "Fact 19."
+        },
+        {
+          "id": "f20",
+          "text": "Fact 20."
+        },
+        {
+          "id": "f21",
+          "text": "Fact 21."
+        },
+        {
+          "id": "f22",
+          "text": "Fact 22."
+        },
+        {
+          "id": "f23",
+          "text": "Fact 23."
+        },
+        {
+          "id": "f24",
+          "text": "Fact 24."
+        },
+        {
+          "id": "f25",
+          "text": "Fact 25."
+        },
+        {
+          "id": "f26",
+          "text": "Fact 26."
+        },
+        {
+          "id": "f27",
+          "text": "Fact 27."
+        },
+        {
+          "id": "f28",
+          "text": "Fact 28."
+        },
+        {
+          "id": "f29",
+          "text": "Fact 29."
+        },
+        {
+          "id": "f30",
+          "text": "Fact 30."
+        },
+        {
+          "id": "f31",
+          "text": "Fact 31."
+        }
+      ],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "r0",
+          "phrases": [
+            "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "ññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ",
+            "word2",
+            "word3",
+            "word4",
+            "word5",
+            "word6",
+            "word7",
+            "word8",
+            "word9",
+            "word10",
+            "word11",
+            "word12",
+            "word13",
+            "word14",
+            "word15"
+          ],
+          "effects": {
+            "disposition": -100
+          },
+          "memory": {
+            "text": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+            "importance": 1
+          }
+        },
+        {
+          "id": "r1",
+          "phrases": [
+            "x"
+          ],
+          "effects": {
+            "disposition": 100
+          },
+          "memory": {
+            "text": "Done.",
+            "importance": 5
+          }
+        }
+      ],
+      "guards": [],
+      "fallbacks": [
+        "Line 0.",
+        "Line 1.",
+        "Line 2.",
+        "Line 3.",
+        "Line 4.",
+        "Line 5.",
+        "Line 6.",
+        "Line 7."
+      ]
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

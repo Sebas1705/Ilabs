@@ -1,0 +1,35 @@
+{
+  "name": "spec-invalid-phrase-81-code-points",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "r",
+          "phrases": [
+            "ñññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ"
+          ]
+        }
+      ],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "spec-valid-empty-condition-and-effects",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [
+        {
+          "id": "f",
+          "text": "Some fact.",
+          "when": {}
+        }
+      ],
+      "actions": [
+        {
+          "id": "nod",
+          "description": "Nod.",
+          "effects": {}
+        }
+      ],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

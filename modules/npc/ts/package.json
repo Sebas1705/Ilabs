@@ -1,0 +1,23 @@
+{
+  "name": "@ilabs/npc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ilabs/context": "workspace:*",
+    "@ilabs/providers": "workspace:*",
+    "@ilabs/rag": "workspace:*",
+    "@ilabs/structured": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

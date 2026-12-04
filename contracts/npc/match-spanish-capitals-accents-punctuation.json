@@ -1,0 +1,11 @@
+{
+  "name": "match-spanish-capitals-accents-punctuation",
+  "setup": {
+    "kind": "match",
+    "phrase": "muchas gracias señora",
+    "text": "¡¡MUCHAS GRACIAS, SEÑORA!!"
+  },
+  "expect": {
+    "matches": true
+  }
+}

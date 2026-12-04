@@ -1,0 +1,96 @@
+{
+  "name": "turn-memory-max-zero-none",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    },
+    "state": {
+      "turn": 1,
+      "disposition": 0,
+      "flags": [],
+      "items": [],
+      "memories": [
+        {
+          "turn": 1,
+          "text": "Something.",
+          "importance": 5
+        }
+      ],
+      "history": [],
+      "used": [],
+      "usedReactions": []
+    },
+    "input": "Something?",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"Ok.\"}"
+        }
+      ]
+    },
+    "options": {
+      "memoryMax": 0
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "Ok.",
+      "action": null,
+      "requestedAction": null,
+      "source": "model",
+      "reactions": [],
+      "attempts": 1,
+      "prompt": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- nothing\nActions you may take:\n- nothing",
+      "state": {
+        "turn": 2,
+        "disposition": 0,
+        "flags": [],
+        "items": [],
+        "memories": [
+          {
+            "turn": 1,
+            "text": "Something.",
+            "importance": 5
+          }
+        ],
+        "history": [
+          {
+            "role": "user",
+            "content": "Something?"
+          },
+          {
+            "role": "assistant",
+            "content": "Ok."
+          }
+        ],
+        "used": [],
+        "usedReactions": []
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- nothing\nActions you may take:\n- nothing"
+      },
+      {
+        "role": "user",
+        "content": "Something?"
+      }
+    ]
+  }
+}

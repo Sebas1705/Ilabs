@@ -1,0 +1,127 @@
+{
+  "name": "turn-memory-ranking-budget-skip-original-order",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    },
+    "state": {
+      "turn": 4,
+      "disposition": 0,
+      "flags": [],
+      "items": [],
+      "memories": [
+        {
+          "turn": 1,
+          "text": "The player likes old maps.",
+          "importance": 1
+        },
+        {
+          "turn": 2,
+          "text": "The player brought a lantern.",
+          "importance": 5
+        },
+        {
+          "turn": 3,
+          "text": "The player asked about maps and keys.",
+          "importance": 2
+        },
+        {
+          "turn": 4,
+          "text": "Old maps are kept in the east wing of the archive, behind the locked door.",
+          "importance": 3
+        }
+      ],
+      "history": [],
+      "used": [],
+      "usedReactions": []
+    },
+    "input": "Do you have old maps?",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"Some.\"}"
+        }
+      ]
+    },
+    "options": {
+      "memoryMax": 2,
+      "memoryTokens": 18
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "Some.",
+      "action": null,
+      "requestedAction": null,
+      "source": "model",
+      "reactions": [],
+      "attempts": 1,
+      "prompt": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- The player likes old maps.\n- The player asked about maps and keys.\nActions you may take:\n- nothing",
+      "state": {
+        "turn": 5,
+        "disposition": 0,
+        "flags": [],
+        "items": [],
+        "memories": [
+          {
+            "turn": 1,
+            "text": "The player likes old maps.",
+            "importance": 1
+          },
+          {
+            "turn": 2,
+            "text": "The player brought a lantern.",
+            "importance": 5
+          },
+          {
+            "turn": 3,
+            "text": "The player asked about maps and keys.",
+            "importance": 2
+          },
+          {
+            "turn": 4,
+            "text": "Old maps are kept in the east wing of the archive, behind the locked door.",
+            "importance": 3
+          }
+        ],
+        "history": [
+          {
+            "role": "user",
+            "content": "Do you have old maps?"
+          },
+          {
+            "role": "assistant",
+            "content": "Some."
+          }
+        ],
+        "used": [],
+        "usedReactions": []
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- The player likes old maps.\n- The player asked about maps and keys.\nActions you may take:\n- nothing"
+      },
+      {
+        "role": "user",
+        "content": "Do you have old maps?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "name": "scenario-goal-reached",
+  "setup": {
+    "kind": "scenario",
+    "spec": {
+      "id": "keeper",
+      "name": "Mara",
+      "persona": "Keeper of the old archive. Polite but wary of strangers.",
+      "goalFlag": "has_key",
+      "disposition": {
+        "start": 0,
+        "min": -50,
+        "max": 50
+      },
+      "facts": [
+        {
+          "id": "archive",
+          "text": "The archive opens at dawn."
+        },
+        {
+          "id": "password",
+          "text": "The password is swordfish.",
+          "when": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "cat",
+          "text": "Her cat is called Tizón.",
+          "when": {
+            "flags": [
+              "asked_cat"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "give_key",
+          "description": "Hand the archive key to the player.",
+          "when": {
+            "minDisposition": 20,
+            "missingItems": [
+              "key"
+            ]
+          },
+          "effects": {
+            "addItems": [
+              "key"
+            ],
+            "addFlags": [
+              "has_key"
+            ]
+          },
+          "once": true,
+          "refusal": "Not yet. Earn my trust first.",
+          "memory": {
+            "text": "I gave the player the archive key.",
+            "importance": 5
+          }
+        },
+        {
+          "id": "wave",
+          "description": "Wave at the player."
+        },
+        {
+          "id": "scold",
+          "description": "Scold the player.",
+          "when": {
+            "maxDisposition": -10
+          },
+          "effects": {
+            "disposition": -5
+          }
+        }
+      ],
+      "reactions": [
+        {
+          "id": "thanks",
+          "phrases": [
+            "thank you",
+            "gracias"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player thanked me.",
+            "importance": 2
+          }
+        },
+        {
+          "id": "insult",
+          "phrases": [
+            "idiot",
+            "fool"
+          ],
+          "effects": {
+            "disposition": -20
+          },
+          "memory": {
+            "text": "The player insulted me.",
+            "importance": 4
+          }
+        },
+        {
+          "id": "cat",
+          "phrases": [
+            "your cat"
+          ],
+          "when": {
+            "minDisposition": 0
+          },
+          "once": true,
+          "effects": {
+            "addFlags": [
+              "asked_cat"
+            ],
+            "disposition": 5
+          }
+        },
+        {
+          "id": "books",
+          "phrases": [
+            "old books",
+            "libros antiguos"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          },
+          "memory": {
+            "text": "The player loves old books.",
+            "importance": 3
+          }
+        }
+      ],
+      "guards": [
+        {
+          "id": "password",
+          "phrases": [
+            "swordfish"
+          ],
+          "unless": {
+            "minDisposition": 30
+          }
+        },
+        {
+          "id": "key_claim",
+          "phrases": [
+            "here is the key",
+            "take the key"
+          ],
+          "unless": {
+            "items": [
+              "key"
+            ]
+          }
+        }
+      ],
+      "fallbacks": [
+        "Mara says nothing.",
+        "Mara looks away."
+      ]
+    },
+    "inputs": [
+      "Thank you for waiting.",
+      "I love old books.",
+      "May I have the key?"
+    ],
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"You are welcome.\"}"
+        },
+        {
+          "response": "{\"say\":\"So do I.\"}"
+        },
+        {
+          "response": "{\"say\":\"Here is the key.\",\"action\":\"give_key\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "turns": [
+      {
+        "say": "You are welcome.",
+        "action": null,
+        "requestedAction": null,
+        "source": "model",
+        "reactions": [
+          "thanks"
+        ],
+        "attempts": 1
+      },
+      {
+        "say": "So do I.",
+        "action": null,
+        "requestedAction": null,
+        "source": "model",
+        "reactions": [
+          "books"
+        ],
+        "attempts": 1
+      },
+      {
+        "say": "Here is the key.",
+        "action": "give_key",
+        "requestedAction": "give_key",
+        "source": "model",
+        "reactions": [],
+        "attempts": 1
+      }
+    ],
+    "summary": {
+      "turns": 3,
+      "model": 3,
+      "rules": 0,
+      "fallback": 0,
+      "reasons": {},
+      "goalReached": true
+    },
+    "state": {
+      "turn": 3,
+      "disposition": 20,
+      "flags": [
+        "has_key"
+      ],
+      "items": [
+        "key"
+      ],
+      "memories": [
+        {
+          "turn": 1,
+          "text": "The player thanked me.",
+          "importance": 2
+        },
+        {
+          "turn": 2,
+          "text": "The player loves old books.",
+          "importance": 3
+        },
+        {
+          "turn": 3,
+          "text": "I gave the player the archive key.",
+          "importance": 5
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Thank you for waiting."
+        },
+        {
+          "role": "assistant",
+          "content": "You are welcome."
+        },
+        {
+          "role": "user",
+          "content": "I love old books."
+        },
+        {
+          "role": "assistant",
+          "content": "So do I."
+        },
+        {
+          "role": "user",
+          "content": "May I have the key?"
+        },
+        {
+          "role": "assistant",
+          "content": "Here is the key."
+        }
+      ],
+      "used": [
+        "give_key"
+      ],
+      "usedReactions": [
+        "thanks",
+        "books"
+      ]
+    }
+  }
+}

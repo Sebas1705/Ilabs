@@ -1,0 +1,35 @@
+{
+  "name": "spec-valid-condition-range-never-holds",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [
+        {
+          "id": "f",
+          "text": "Odd.",
+          "when": {
+            "minDisposition": 10,
+            "maxDisposition": -10
+          }
+        }
+      ],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

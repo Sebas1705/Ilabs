@@ -1,0 +1,36 @@
+{
+  "name": "spec-invalid-delta-not-integer",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [
+        {
+          "id": "a",
+          "description": "D.",
+          "effects": {
+            "disposition": 0.5
+          }
+        }
+      ],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

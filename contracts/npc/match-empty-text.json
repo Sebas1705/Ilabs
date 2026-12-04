@@ -1,0 +1,11 @@
+{
+  "name": "match-empty-text",
+  "setup": {
+    "kind": "match",
+    "phrase": "hola",
+    "text": ""
+  },
+  "expect": {
+    "matches": false
+  }
+}

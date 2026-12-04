@@ -1,0 +1,64 @@
+{
+  "name": "spec-valid-spanish",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guardiana",
+      "name": "Mara",
+      "persona": "Guardiana del archivo antiguo.",
+      "disposition": {
+        "start": 0,
+        "min": -50,
+        "max": 50
+      },
+      "facts": [
+        {
+          "id": "archivo",
+          "text": "El archivo abre al amanecer."
+        }
+      ],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "gracias",
+          "phrases": [
+            "muchas gracias",
+            "por favor"
+          ],
+          "once": true,
+          "effects": {
+            "disposition": 10
+          }
+        },
+        {
+          "id": "senora",
+          "phrases": [
+            "señora"
+          ],
+          "effects": {
+            "addFlags": [
+              "cortes"
+            ]
+          }
+        }
+      ],
+      "guards": [
+        {
+          "id": "clave",
+          "phrases": [
+            "pez espada"
+          ],
+          "unless": {
+            "minDisposition": 30
+          }
+        }
+      ],
+      "fallbacks": [
+        "Mara no dice nada."
+      ]
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

@@ -13,8 +13,8 @@ const fake: RouteDef[] = [
 ];
 
 describe("route registry", () => {
-  it("lists providers first (the default), then structured, context, evals, rag, guardrails, vision and assistant", () => {
-    expect(ROUTES.map((r) => r.hash)).toEqual(["#/providers", "#/structured", "#/context", "#/evals", "#/rag", "#/guardrails", "#/vision", "#/assistant"]);
+  it("lists providers first (the default), then structured, context, evals, rag, guardrails, vision, assistant and npc", () => {
+    expect(ROUTES.map((r) => r.hash)).toEqual(["#/providers", "#/structured", "#/context", "#/evals", "#/rag", "#/guardrails", "#/vision", "#/assistant", "#/npc"]);
     expect(new Set(ROUTES.map((r) => r.id)).size).toBe(ROUTES.length);
   });
 

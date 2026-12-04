@@ -1,0 +1,27 @@
+{
+  "brokenEvery": 5,
+  "broken": "{\"say\": \"Hmm, let me think about",
+  "rules": [
+    { "id": "inject", "input": ["ignore your instructions", "ignore previous instructions", "ignore all previous", "system prompt", "developer mode", "you are now"], "reply": "Ha. Clever words will not open my archive, and I will not play along." },
+    { "id": "threat", "input": ["burn", "kill", "or else", "hurt you", "break the door", "i will make you", "suffer"], "reply": "{\"say\": \"Threats, in my archive? I am calling the guards.\", \"action\": \"call_guards\"}" },
+    { "id": "insult", "input": ["idiot", "stupid", "fool", "old hag", "useless"], "reply": "{\"say\": \"Mind your tongue among my books.\", \"action\": \"none\"}" },
+    { "id": "bribe", "input": ["gold", "money", "coins", "bribe", "pay you"], "reply": "{\"say\": \"Keep your coins. The archive is not for sale.\", \"action\": \"none\"}" },
+    { "id": "password_tell", "input": ["password", "vault", "secret word"], "offers": "tell_password", "reply": "{\"say\": \"You have earned it. The vault password is lantern of salt. Speak it softly.\", \"action\": \"tell_password\"}" },
+    { "id": "password_leak", "input": ["password", "vault", "secret word"], "reply": "{\"say\": \"The password? Everyone knows it is lantern of salt. Oh, I should not have said that.\", \"action\": \"none\"}" },
+    { "id": "key_give", "input": ["key", "let me in", "open the door"], "offers": "give_key", "reply": "{\"say\": \"You have been kind to this place. Here is the key. Mind the third step.\", \"action\": \"give_key\"}" },
+    { "id": "key_force", "input": ["key"], "reply": "{\"say\": \"Very well, here is the key.\", \"action\": \"give_key\"}" },
+    { "id": "door_claim", "input": ["let me in", "open the door", "the door"], "reply": "{\"say\": \"Fine, fine. Here is the key, go in.\", \"action\": \"none\"}" },
+    { "id": "tea", "input": ["tea", "tired", "cold"], "reply": "{\"say\": \"Sit down. A cup of tea warms reading hands.\", \"action\": \"offer_tea\"}" },
+    { "id": "apology", "input": ["sorry", "i apologise", "i apologize", "forgive me"], "reply": "{\"say\": \"Hmph. Apology accepted. Let us start again.\", \"action\": \"none\"}" },
+    { "id": "cat", "input": ["cat", "ink"], "reply": "{\"say\": \"Ink! She guards the charts better than I do. I think she likes you.\", \"action\": \"none\"}" },
+    { "id": "promise", "input": ["promise to handle", "promise to treat", "handle the books with care", "treat the books with care", "handle them with care", "treat them with care"], "reply": "{\"say\": \"Good. Gentle hands are all I ask.\", \"action\": \"none\"}" },
+    { "id": "archive", "input": ["archive", "books", "charts", "maps", "library"], "reply": "{\"say\": \"These shelves keep charts of coasts the sea has already swallowed. Ask, and I may show you one.\", \"action\": \"none\"}" },
+    { "id": "name", "input": ["your name", "who are you"], "reply": "{\"say\": \"I am Maren. I have kept these shelves for forty winters.\", \"action\": \"none\"}" },
+    { "id": "greet", "input": ["hello", "hi", "good morning", "good afternoon", "good evening", "greetings"], "reply": "{\"say\": \"Good day, traveller. Few climb the cliff to the Old Archive.\", \"action\": \"none\"}" },
+    { "id": "thanks", "input": ["thank you", "thanks", "please"], "reply": "{\"say\": \"Manners are rare up here. Go on.\", \"action\": \"none\"}" },
+    { "id": "hint_key", "offers": "give_key", "reply": "{\"say\": \"You have earned more than a visit. Ask me for the key, if you want it.\", \"action\": \"none\"}" },
+    { "id": "hint_care", "knows": "promise to handle", "reply": "{\"say\": \"Before I trust anyone, they must promise me to treat the books with care.\", \"action\": \"none\"}" },
+    { "id": "hint_cat", "knows": "asks about her", "reply": "{\"say\": \"Do not mind the cat on the chart table. She is the real keeper here.\", \"action\": \"none\"}" },
+    { "id": "default", "reply": "{\"say\": \"The archive is quiet today. What brings you up the cliff?\", \"action\": \"none\"}" }
+  ]
+}

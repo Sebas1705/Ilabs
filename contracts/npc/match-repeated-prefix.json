@@ -1,0 +1,11 @@
+{
+  "name": "match-repeated-prefix",
+  "setup": {
+    "kind": "match",
+    "phrase": "a a b",
+    "text": "a a a b"
+  },
+  "expect": {
+    "matches": true
+  }
+}

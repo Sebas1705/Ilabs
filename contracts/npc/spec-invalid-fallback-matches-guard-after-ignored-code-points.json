@@ -1,0 +1,36 @@
+{
+  "name": "spec-invalid-fallback-matches-guard-after-ignored-code-points",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [
+        {
+          "id": "g",
+          "phrases": [
+            "swordfish"
+          ],
+          "unless": {}
+        }
+      ],
+      "fallbacks": [
+        "sword­fish​!"
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

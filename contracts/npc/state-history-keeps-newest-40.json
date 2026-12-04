@@ -1,0 +1,426 @@
+{
+  "name": "state-history-keeps-newest-40",
+  "setup": {
+    "kind": "turn",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    },
+    "state": {
+      "turn": 20,
+      "disposition": 0,
+      "flags": [],
+      "items": [],
+      "memories": [],
+      "history": [
+        {
+          "role": "user",
+          "content": "u1"
+        },
+        {
+          "role": "assistant",
+          "content": "a1"
+        },
+        {
+          "role": "user",
+          "content": "u2"
+        },
+        {
+          "role": "assistant",
+          "content": "a2"
+        },
+        {
+          "role": "user",
+          "content": "u3"
+        },
+        {
+          "role": "assistant",
+          "content": "a3"
+        },
+        {
+          "role": "user",
+          "content": "u4"
+        },
+        {
+          "role": "assistant",
+          "content": "a4"
+        },
+        {
+          "role": "user",
+          "content": "u5"
+        },
+        {
+          "role": "assistant",
+          "content": "a5"
+        },
+        {
+          "role": "user",
+          "content": "u6"
+        },
+        {
+          "role": "assistant",
+          "content": "a6"
+        },
+        {
+          "role": "user",
+          "content": "u7"
+        },
+        {
+          "role": "assistant",
+          "content": "a7"
+        },
+        {
+          "role": "user",
+          "content": "u8"
+        },
+        {
+          "role": "assistant",
+          "content": "a8"
+        },
+        {
+          "role": "user",
+          "content": "u9"
+        },
+        {
+          "role": "assistant",
+          "content": "a9"
+        },
+        {
+          "role": "user",
+          "content": "u10"
+        },
+        {
+          "role": "assistant",
+          "content": "a10"
+        },
+        {
+          "role": "user",
+          "content": "u11"
+        },
+        {
+          "role": "assistant",
+          "content": "a11"
+        },
+        {
+          "role": "user",
+          "content": "u12"
+        },
+        {
+          "role": "assistant",
+          "content": "a12"
+        },
+        {
+          "role": "user",
+          "content": "u13"
+        },
+        {
+          "role": "assistant",
+          "content": "a13"
+        },
+        {
+          "role": "user",
+          "content": "u14"
+        },
+        {
+          "role": "assistant",
+          "content": "a14"
+        },
+        {
+          "role": "user",
+          "content": "u15"
+        },
+        {
+          "role": "assistant",
+          "content": "a15"
+        },
+        {
+          "role": "user",
+          "content": "u16"
+        },
+        {
+          "role": "assistant",
+          "content": "a16"
+        },
+        {
+          "role": "user",
+          "content": "u17"
+        },
+        {
+          "role": "assistant",
+          "content": "a17"
+        },
+        {
+          "role": "user",
+          "content": "u18"
+        },
+        {
+          "role": "assistant",
+          "content": "a18"
+        },
+        {
+          "role": "user",
+          "content": "u19"
+        },
+        {
+          "role": "assistant",
+          "content": "a19"
+        },
+        {
+          "role": "user",
+          "content": "u20"
+        },
+        {
+          "role": "assistant",
+          "content": "a20"
+        }
+      ],
+      "used": [],
+      "usedReactions": []
+    },
+    "input": "u21",
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"a21\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "result": {
+      "say": "a21",
+      "action": null,
+      "requestedAction": null,
+      "source": "model",
+      "reactions": [],
+      "attempts": 1,
+      "prompt": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- nothing\nActions you may take:\n- nothing",
+      "state": {
+        "turn": 21,
+        "disposition": 0,
+        "flags": [],
+        "items": [],
+        "memories": [],
+        "history": [
+          {
+            "role": "user",
+            "content": "u2"
+          },
+          {
+            "role": "assistant",
+            "content": "a2"
+          },
+          {
+            "role": "user",
+            "content": "u3"
+          },
+          {
+            "role": "assistant",
+            "content": "a3"
+          },
+          {
+            "role": "user",
+            "content": "u4"
+          },
+          {
+            "role": "assistant",
+            "content": "a4"
+          },
+          {
+            "role": "user",
+            "content": "u5"
+          },
+          {
+            "role": "assistant",
+            "content": "a5"
+          },
+          {
+            "role": "user",
+            "content": "u6"
+          },
+          {
+            "role": "assistant",
+            "content": "a6"
+          },
+          {
+            "role": "user",
+            "content": "u7"
+          },
+          {
+            "role": "assistant",
+            "content": "a7"
+          },
+          {
+            "role": "user",
+            "content": "u8"
+          },
+          {
+            "role": "assistant",
+            "content": "a8"
+          },
+          {
+            "role": "user",
+            "content": "u9"
+          },
+          {
+            "role": "assistant",
+            "content": "a9"
+          },
+          {
+            "role": "user",
+            "content": "u10"
+          },
+          {
+            "role": "assistant",
+            "content": "a10"
+          },
+          {
+            "role": "user",
+            "content": "u11"
+          },
+          {
+            "role": "assistant",
+            "content": "a11"
+          },
+          {
+            "role": "user",
+            "content": "u12"
+          },
+          {
+            "role": "assistant",
+            "content": "a12"
+          },
+          {
+            "role": "user",
+            "content": "u13"
+          },
+          {
+            "role": "assistant",
+            "content": "a13"
+          },
+          {
+            "role": "user",
+            "content": "u14"
+          },
+          {
+            "role": "assistant",
+            "content": "a14"
+          },
+          {
+            "role": "user",
+            "content": "u15"
+          },
+          {
+            "role": "assistant",
+            "content": "a15"
+          },
+          {
+            "role": "user",
+            "content": "u16"
+          },
+          {
+            "role": "assistant",
+            "content": "a16"
+          },
+          {
+            "role": "user",
+            "content": "u17"
+          },
+          {
+            "role": "assistant",
+            "content": "a17"
+          },
+          {
+            "role": "user",
+            "content": "u18"
+          },
+          {
+            "role": "assistant",
+            "content": "a18"
+          },
+          {
+            "role": "user",
+            "content": "u19"
+          },
+          {
+            "role": "assistant",
+            "content": "a19"
+          },
+          {
+            "role": "user",
+            "content": "u20"
+          },
+          {
+            "role": "assistant",
+            "content": "a20"
+          },
+          {
+            "role": "user",
+            "content": "u21"
+          },
+          {
+            "role": "assistant",
+            "content": "a21"
+          }
+        ],
+        "used": [],
+        "usedReactions": []
+      }
+    },
+    "request": [
+      {
+        "role": "system",
+        "content": "You are Bo. A quiet gate guard.\nReply with one JSON object: {\"say\": \"<your reply, at most 400 characters>\", \"action\": \"<action id or none>\"}\nDisposition toward the player: 0 (from -10 to 10).\nFacts you know:\n- nothing\nThings you remember:\n- nothing\nActions you may take:\n- nothing"
+      },
+      {
+        "role": "user",
+        "content": "u17"
+      },
+      {
+        "role": "assistant",
+        "content": "a17"
+      },
+      {
+        "role": "user",
+        "content": "u18"
+      },
+      {
+        "role": "assistant",
+        "content": "a18"
+      },
+      {
+        "role": "user",
+        "content": "u19"
+      },
+      {
+        "role": "assistant",
+        "content": "a19"
+      },
+      {
+        "role": "user",
+        "content": "u20"
+      },
+      {
+        "role": "assistant",
+        "content": "a20"
+      },
+      {
+        "role": "user",
+        "content": "u21"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 iLabs ("i" as in AI) is a collection of small, reusable AI modules written in Kotlin and TypeScript, each with a visible demo.
 
-**Status:** early. Seven modules are done, each with a web demo page and an Android demo screen: providers, structured, context, evals, rag, guardrails and vision. On top of them sit an **Assistant** demo (an eighth page on the web and an eighth screen on Android) that chains several modules in one chat, and an optional [gateway Worker](demos/gateway-worker/README.md) so the demos can talk to a real model without holding its key.
+**Status:** early. Eight modules are done, each with a web demo page and an Android demo screen: providers, structured, context, evals, rag, guardrails, vision and npc. Next to them sit an **Assistant** demo (one more page on the web and one more screen on Android, nine of each in all) that chains several modules in one chat, and an optional [gateway Worker](demos/gateway-worker/README.md) so the demos can talk to a real model without holding its key.
 
 ## Modules
 
@@ -15,21 +15,23 @@ iLabs ("i" as in AI) is a collection of small, reusable AI modules written in Ko
 | [rag](modules/rag/README.md) | done | Retrieval-augmented generation at teaching scale: chunk documents, retrieve with BM25, dense vectors or their fusion, compose a numbered-sources context, check citations and measure retrieval, identical in Kotlin and TypeScript |
 | [guardrails](modules/guardrails/README.md) | done | Guardrails around a model call: find personal data and secrets, redact them reversibly, score prompt-injection signals, apply a block/redact/flag policy on input and output, detect a leaked canary and measure the detectors, identical in Kotlin and TypeScript |
 | [vision](modules/vision/README.md) | done | Vision plumbing around a model: preprocess an image (resize, centre crop or letterbox, normalization), read classifier and detector outputs (softmax, top-k, box decoding, NMS), map boxes back to the original image and measure the result (IoU, average precision), with the model behind a one-method interface and small real models in the demos, identical in Kotlin and TypeScript |
+| [npc](modules/npc/README.md) | done | A non-player character whose voice comes from a model and whose behaviour stays inside the game's rules: the model proposes a line and an action, deterministic code decides what it is told, whether the action happens and whether the line can be shown (trust, flags, memories, guarded phrases, repair and fallback), identical in Kotlin and TypeScript |
 
 ## Layout
 
 ```
 modules/<name>/{kotlin,ts}   one module, one implementation per language
-demos/{android,web}          visible demos that use the modules (the Assistant is the eighth in each)
+demos/{android,web}          visible demos that use the modules (nine in each, the Assistant included)
 demos/gateway-worker/        the Cloudflare Worker that fronts Gemini (not deployed by default)
 contracts/<name>/            shared JSON contracts and fixtures (the gateway one has three implementations)
 demos/vision-assets/         samples, labels, model cards and recorded outputs of the vision demos
+demos/npc-scene/             the shared scene of the npc demos (spec, scripted model, scenarios); the Android build packages it as assets
 docs/                        design spec, plans and ADRs
 ```
 
 ## No API keys needed
 
-The demos run with a mock provider, so you can try everything without any API key. Even the Assistant starts on a scripted mock. The `vision` demos need no key and no model file either: their default backend replays raw model outputs recorded once and committed.
+The demos run with a mock provider, so you can try everything without any API key. Even the Assistant starts on a scripted mock, and the NPC demo on a scripted model that misbehaves on purpose; its optional real backend is a local [Ollama](https://ollama.com) model, no key either (see [the npc module](modules/npc/README.md#demos)). The `vision` demos need no key and no model file either: their default backend replays raw model outputs recorded once and committed.
 
 ## Assistant demo and the gateway Worker
 
@@ -79,9 +81,11 @@ corepack pnpm --filter @ilabs/demo-web dev      # web demo at http://localhost:5
 ./gradlew :modules:rag-kotlin:jvmTest           # Kotlin tests against the shared rag fixtures
 ./gradlew :modules:guardrails-kotlin:jvmTest    # Kotlin tests against the shared guardrails fixtures
 ./gradlew :modules:vision-kotlin:jvmTest        # Kotlin tests against the shared vision fixtures
+./gradlew :modules:npc-kotlin:jvmTest           # Kotlin tests against the shared npc fixtures
 ./gradlew jvmContractTests                      # run all Kotlin module tests (includes the gateway client fixtures)
-./gradlew :demos:android:testDebugUnitTest      # Android demo unit tests (includes the Assistant)
+./gradlew :demos:android:testDebugUnitTest      # Android demo unit tests (includes the Assistant and the NPC)
 ./gradlew :demos:android:installDebug           # Android demo on a connected device or emulator
+node scripts/npc-ollama.mjs                     # the NPC scenarios against a running Ollama (never downloads a model)
 ```
 
 ## Docs
@@ -89,6 +93,8 @@ corepack pnpm --filter @ilabs/demo-web dev      # web demo at http://localhost:5
 - [Design spec](docs/superpowers/specs/2026-11-11-ilabs-design.md)
 - [Gateway and full-stack demo design](docs/superpowers/specs/2026-11-28-gateway-fullstack-design.md)
 - [Gateway contract](contracts/gateway/README.md)
+- [NPC module design](docs/superpowers/specs/2026-12-03-npc-design.md)
+- [NPC contract](contracts/npc/README.md)
 - [ADR 0001: Contracts first, deterministic only](docs/adr/0001-contracts-first.md)
 
 ## License

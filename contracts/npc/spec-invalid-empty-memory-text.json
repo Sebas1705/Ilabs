@@ -1,0 +1,39 @@
+{
+  "name": "spec-invalid-empty-memory-text",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "r",
+          "phrases": [
+            "x"
+          ],
+          "memory": {
+            "text": "",
+            "importance": 1
+          }
+        }
+      ],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

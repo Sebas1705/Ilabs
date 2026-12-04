@@ -1,0 +1,72 @@
+{
+  "name": "scenario-without-goal-flag",
+  "setup": {
+    "kind": "scenario",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    },
+    "inputs": [
+      "Hi."
+    ],
+    "provider": {
+      "script": [
+        {
+          "response": "{\"say\":\"Hm.\"}"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "turns": [
+      {
+        "say": "Hm.",
+        "action": null,
+        "requestedAction": null,
+        "source": "model",
+        "reactions": [],
+        "attempts": 1
+      }
+    ],
+    "summary": {
+      "turns": 1,
+      "model": 1,
+      "rules": 0,
+      "fallback": 0,
+      "reasons": {},
+      "goalReached": false
+    },
+    "state": {
+      "turn": 1,
+      "disposition": -5,
+      "flags": [],
+      "items": [],
+      "memories": [],
+      "history": [
+        {
+          "role": "user",
+          "content": "Hi."
+        },
+        {
+          "role": "assistant",
+          "content": "Hm."
+        }
+      ],
+      "used": [],
+      "usedReactions": []
+    }
+  }
+}

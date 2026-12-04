@@ -1,0 +1,36 @@
+{
+  "name": "spec-invalid-fallback-matches-raw-guard-phrase-with-zero-width-space",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [],
+      "guards": [
+        {
+          "id": "g",
+          "phrases": [
+            "open​sesame"
+          ],
+          "unless": {}
+        }
+      ],
+      "fallbacks": [
+        "Bo will not say open sesame."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

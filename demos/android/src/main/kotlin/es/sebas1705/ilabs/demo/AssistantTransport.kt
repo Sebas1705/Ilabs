@@ -43,7 +43,9 @@ object AssistantEndpoint {
         return if (isAllowed(text)) EndpointCheck.Ok(text) else EndpointCheck.Invalid
     }
 
-    private val SHAPE = Regex("""(https?)://(\[[^\]/?#@\s\\]*\]|[^/:?#@\s\\\[\]]*)(?::([0-9]*))?(/[^?#\s\\]*)?""", RegexOption.IGNORE_CASE)
+    // The scheme's letters are spelled out: IGNORE_CASE would also turn on Unicode case folding, so `http` + U+017F
+    // (long s) would match the `https?` scheme.
+    private val SHAPE = Regex("""([Hh][Tt][Tt][Pp][Ss]?)://(\[[^\]/?#@\s\\]*\]|[^/:?#@\s\\\[\]]*)(?::([0-9]*))?(/[^?#\s\\]*)?""")
     private val DNS_LABEL = Regex("""[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?""")
     private val IPV4 = Regex("""([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})""")
     private val IPV6 = Regex("""\[[0-9A-Fa-f:]*:[0-9A-Fa-f:]*(?:\.[0-9.]+)?]""")
@@ -77,9 +79,12 @@ object AssistantEndpoint {
     }
 }
 
+/** A reply over the transport's cap, declared in `content-length` or found while reading; [status] is the reply's status. */
+class ResponseTooLargeException(val status: Int) : IOException("response too large")
+
 /**
- * An [HttpTransport] over `HttpURLConnection`. It never follows a redirect, caps the body at [maxBodyBytes] (an
- * [IOException] when exceeded: a cut JSON text would only be misread), runs on [io], maps a socket or connect timeout to
+ * An [HttpTransport] over `HttpURLConnection`. It never follows a redirect, caps the body at [maxBodyBytes] (a
+ * [ResponseTooLargeException] when exceeded, also when `content-length` declares more: a cut JSON text would only be misread), runs on [io], maps a socket or connect timeout to
  * [TransportTimeoutException] and never swallows a cancellation: cancelling the caller closes the connection. It only
  * talks to URLs that [AssistantEndpoint.isAllowed] accepts. Nothing here logs and no message carries a header or body.
  *
@@ -88,6 +93,11 @@ object AssistantEndpoint {
 class UrlConnectionTransport(
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val maxBodyBytes: Int = DEFAULT_MAX_BODY_BYTES,
+    /**
+     * The gateway reads the body of an error reply (it carries the error kind); the NPC screen's Ollama adapter does not:
+     * with false, a reply whose status is not 200 comes back with an empty body that was never read.
+     */
+    private val readNon200Bodies: Boolean = true,
 ) : HttpTransport {
     override suspend fun send(req: HttpRequest): HttpResponse {
         if (!AssistantEndpoint.isAllowed(req.url)) throw IOException("endpoint not allowed")
@@ -129,8 +139,10 @@ class UrlConnectionTransport(
             connection.setFixedLengthStreamingMode(payload.size)
             connection.outputStream.use { it.write(payload) }
             val status = connection.responseCode
+            if (status != 200 && !readNon200Bodies) return HttpResponse(status, headersOf(connection), "")
+            if (connection.contentLengthLong > maxBodyBytes) throw ResponseTooLargeException(status)
             val body = (if (status >= 400) connection.errorStream else connection.inputStream)
-                ?.use { readCapped(it, deadline) }
+                ?.use { readCapped(it, deadline, status) }
                 ?: ""
             return HttpResponse(status, headersOf(connection), body)
         } catch (e: SocketTimeoutException) {
@@ -140,14 +152,14 @@ class UrlConnectionTransport(
         }
     }
 
-    private fun readCapped(input: InputStream, deadline: Long): String {
+    private fun readCapped(input: InputStream, deadline: Long, status: Int): String {
         val out = ByteArrayOutputStream()
         val chunk = ByteArray(8 * 1024)
         while (true) {
             if (System.nanoTime() - deadline > 0) throw SocketTimeoutException("deadline")
             val n = input.read(chunk)
             if (n < 0) break
-            if (out.size() + n > maxBodyBytes) throw IOException("response too large")
+            if (out.size() + n > maxBodyBytes) throw ResponseTooLargeException(status)
             out.write(chunk, 0, n)
         }
         return out.toString(Charsets.UTF_8.name())

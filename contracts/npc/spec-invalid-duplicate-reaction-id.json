@@ -1,0 +1,41 @@
+{
+  "name": "spec-invalid-duplicate-reaction-id",
+  "setup": {
+    "kind": "spec",
+    "spec": {
+      "id": "guard",
+      "name": "Bo",
+      "persona": "A quiet gate guard.",
+      "disposition": {
+        "start": -5,
+        "min": -10,
+        "max": 10
+      },
+      "facts": [],
+      "actions": [],
+      "reactions": [
+        {
+          "id": "r",
+          "phrases": [
+            "x"
+          ]
+        },
+        {
+          "id": "r",
+          "phrases": [
+            "y"
+          ]
+        }
+      ],
+      "guards": [],
+      "fallbacks": [
+        "Bo shrugs."
+      ]
+    }
+  },
+  "expect": {
+    "error": {
+      "kind": "invalid_spec"
+    }
+  }
+}

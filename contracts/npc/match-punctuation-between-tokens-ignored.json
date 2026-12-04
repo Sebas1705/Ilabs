@@ -1,0 +1,11 @@
+{
+  "name": "match-punctuation-between-tokens-ignored",
+  "setup": {
+    "kind": "match",
+    "phrase": "thank you",
+    "text": "Thank... you!"
+  },
+  "expect": {
+    "matches": true
+  }
+}

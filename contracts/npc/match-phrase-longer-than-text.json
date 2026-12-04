@@ -1,0 +1,11 @@
+{
+  "name": "match-phrase-longer-than-text",
+  "setup": {
+    "kind": "match",
+    "phrase": "the old key",
+    "text": "old key"
+  },
+  "expect": {
+    "matches": false
+  }
+}
