@@ -63,7 +63,7 @@ In dev the web demo serves them at `/vision-models/`; for a deployed page set `V
 
 ## Prerequisites
 
-- Node.js with corepack (the repo pins pnpm 12 through the `packageManager` field)
+- Node.js with Corepack (the repo pins pnpm 12 through the `packageManager` field). Node 25 and later no longer ship Corepack: install it once with `npm install -g corepack`
 - JDK 21 and the Android SDK (set `ANDROID_HOME` or `sdk.dir` in `local.properties`), for the Kotlin module and the Android demo
 
 ## Run it
