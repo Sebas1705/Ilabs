@@ -8,7 +8,7 @@
   "vars": {
     // The Gemini model used for every call (never taken from a request). If empty, every valid
     // request answers 503 without calling Gemini.
-    "GEMINI_MODEL": "gemini-2.5-flash",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
     // Comma-separated exact origins, no wildcards, no trailing slash, for example
     // "https://example.test,http://localhost:5173". This value allows local development only.
     "ALLOWED_ORIGINS": "http://localhost:5173"

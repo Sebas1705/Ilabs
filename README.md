@@ -47,7 +47,7 @@ To point the web demo at a gateway, set `VITE_GATEWAY_ENDPOINT` to its `https://
 
 The [gateway Worker](demos/gateway-worker/README.md) validates and caps each request, applies an origin allowlist and a best-effort rate limit, makes one call to a Gemini model fixed on the server and maps every outcome to the provider error kinds. Its protocol is pinned by [`contracts/gateway`](contracts/gateway/README.md), which the Worker, the TypeScript `HttpProvider` and the Kotlin `HttpProvider` all pass.
 
-Honest limits: nothing is deployed by default, so Worker and My key need an endpoint you deploy yourself (the Worker README has the owner steps). The allowlist is not authentication, the limiter is per isolate, and the guardrails run in the client and can be bypassed by calling the Worker directly. Automated checks script the network and Gemini: a real Gemini call has not been verified.
+Honest limits: nothing is deployed by default, so Worker and My key need an endpoint you deploy yourself (the Worker README has the owner steps). The allowlist is not authentication, the limiter is per isolate, and the guardrails run in the client and can be bypassed by calling the Worker directly. Automated checks script the network and Gemini: real Gemini calls are checked only by hand.
 
 ## Models for the vision demos (optional)
 
