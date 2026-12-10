@@ -49,6 +49,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -69,6 +70,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -83,12 +85,15 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import es.sebas1705.ilabs.npc.TurnReason
 import es.sebas1705.ilabs.npc.TurnSource
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 
 /** Everything the screen can ask of the view model. */
 class NpcActions(
@@ -389,18 +394,48 @@ private fun keyboardLeavesLittleRoom(): Boolean {
 }
 
 /**
+ * A rotation recreates the screen: if the user was typing (box focused, keyboard open), focus and keyboard come back.
+ * A box that only had focus, with the keyboard closed, is left alone.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KeepTypingAcrossRecreation(focus: FocusRequester, focused: Boolean) {
+    var typing by rememberSaveable { mutableStateOf(false) }
+    // Read once, before this composition overwrites it.
+    val resume = remember { typing }
+    var resuming by remember { mutableStateOf(resume) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val window = LocalWindowInfo.current
+    val now = focused && WindowInsets.isImeVisible
+    SideEffect { if (!resuming) typing = now }
+    LaunchedEffect(Unit) {
+        if (!resume) return@LaunchedEffect
+        // The keyboard can only be shown once the new window has focus.
+        snapshotFlow { window.isWindowFocused }.first { it }
+        focus.requestFocus()
+        keyboard?.show()
+        resuming = false
+    }
+}
+
+/**
  * The pinned input: the field, Send (or Cancel while a turn runs), and Enter to send (Shift+Enter keeps a new line).
  * [compact] (the keyboard leaves little room) drops the hint below the field and most of the padding.
  */
 @Composable
 private fun Composer(state: NpcUiState, actions: NpcActions, compact: Boolean = false) {
     val fieldFocus = remember { FocusRequester() }
+    var fieldFocused by remember { mutableStateOf(false) }
     // A turn that ends while its Cancel has focus takes the button away: focus goes back to the message box.
     var cancelHadFocus by remember { mutableStateOf(false) }
     LaunchedEffect(state.busy) {
         if (!state.busy && cancelHadFocus) runCatching { fieldFocus.requestFocus() }
         cancelHadFocus = false
     }
+    // The cursor is saved with the screen: a String field would come back from a rotation with it at the start.
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(state.draft, TextRange(state.draft.length))) }
+    val fieldValue = if (field.text == state.draft) field else TextFieldValue(state.draft, TextRange(state.draft.length))
+    KeepTypingAcrossRecreation(fieldFocus, focused = fieldFocused)
     // Compact: the label goes inside the empty field (no floating label above it), two lines at most and 48dp targets.
     val minHeight = if (compact) 48.dp else 56.dp
     val inputLabel = stringResource(R.string.npc_input)
@@ -412,8 +447,11 @@ private fun Composer(state: NpcUiState, actions: NpcActions, compact: Boolean = 
             Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 4.dp else 8.dp)) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
-                        value = state.draft,
-                        onValueChange = actions.onDraft,
+                        value = fieldValue,
+                        onValueChange = {
+                            field = it
+                            if (it.text != state.draft) actions.onDraft(it.text)
+                        },
                         label = if (compact) null else ({ Text(inputLabel) }),
                         placeholder = if (compact) ({ Text(inputLabel) }) else null,
                         maxLines = if (compact) 2 else 4,
@@ -423,6 +461,7 @@ private fun Composer(state: NpcUiState, actions: NpcActions, compact: Boolean = 
                             .weight(1f)
                             .heightIn(min = minHeight)
                             .focusRequester(fieldFocus)
+                            .onFocusChanged { fieldFocused = it.isFocused }
                             .onPreviewKeyEvent { event ->
                                 val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
                                 if (enter && !event.isShiftPressed) {
