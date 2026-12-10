@@ -2,10 +2,12 @@ package es.sebas1705.ilabs.demo
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,12 +18,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -48,8 +53,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -61,6 +68,8 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -79,6 +88,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import es.sebas1705.ilabs.npc.TurnReason
 import es.sebas1705.ilabs.npc.TurnSource
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 /** Everything the screen can ask of the view model. */
 class NpcActions(
@@ -188,30 +198,53 @@ fun NpcScreen(state: NpcUiState, actions: NpcActions, onBack: (() -> Unit)? = nu
     // The list follows the newest message, but only when one is added (not when the screen is restored).
     val messages = state.turns.size * 2 + if (state.pending != null) 1 else 0
     var shown by rememberSaveable { mutableIntStateOf(messages) }
+    // With the keyboard open on a short window (a phone in landscape), the top bar and the composer hint would take all the
+    // room left: they step aside so the newest lines of the chat stay visible. The system Back closes the keyboard first.
+    val tight = keyboardLeavesLittleRoom()
+    val tightNow by rememberUpdatedState(tight)
     LaunchedEffect(messages) {
-        if (messages > shown) listState.animateScrollToItem(FIRST_MESSAGE_INDEX + messages - 1)
+        if (messages > shown) {
+            val newest = FIRST_MESSAGE_INDEX + messages - 1
+            if (tightNow) listState.showEndOf(newest) else listState.animateScrollToItem(newest)
+        }
         shown = messages
+    }
+    // While the room is tight the list keeps the end of the newest message in view, also while the keyboard still slides in.
+    LaunchedEffect(tight) {
+        if (!tight || messages == 0) return@LaunchedEffect
+        snapshotFlow { listState.layoutInfo.viewportSize.height }.distinctUntilChanged().collect {
+            listState.showEndOf(FIRST_MESSAGE_INDEX + messages - 1)
+        }
     }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.SemiBold) },
-                navigationIcon = { if (onBack != null) BackToModules(onBack) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
+            if (!tight) {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.SemiBold) },
+                    navigationIcon = { if (onBack != null) BackToModules(onBack) },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                )
+            }
         },
-        bottomBar = { Composer(state, actions) },
+        bottomBar = { Composer(state, actions, compact = tight) },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+        // The side insets (a display cutout in landscape) are taken here, outside the width cap, exactly as the composer
+        // takes them, so the chat column and the message box line up.
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(if (tight) WindowInsetsSides.Horizontal + WindowInsetsSides.Top else WindowInsetsSides.Horizontal)),
+            contentAlignment = Alignment.TopCenter,
+        ) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .widthIn(max = ContentMaxWidth)
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (tight) 0.dp else 12.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item(key = "header") { Header() }
@@ -332,9 +365,35 @@ private fun ChatStatus(state: NpcUiState, actions: NpcActions) {
     }
 }
 
-/** The pinned input: the field, Send (or Cancel while a turn runs), and Enter to send (Shift+Enter keeps a new line). */
+/** Scrolls so all of item [index] shows at the bottom of the list's viewport, or its start if it does not fit. */
+private suspend fun LazyListState.showEndOf(index: Int) {
+    scrollToItem(index)
+    val info = layoutInfo
+    val item = info.visibleItemsInfo.firstOrNull { it.index == index } ?: return
+    val room = info.viewportEndOffset - info.afterContentPadding - item.offset
+    if (item.size < room) scrollBy((item.size - room).toFloat())
+}
+
+/** Below this height between the top of the window and the keyboard, the screen gives the chat all the room it can. */
+private val TightHeight = 360.dp
+
+/** True while the keyboard is open and leaves less than [TightHeight] of the window (a phone in landscape). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Composer(state: NpcUiState, actions: NpcActions) {
+private fun keyboardLeavesLittleRoom(): Boolean {
+    if (!WindowInsets.isImeVisible) return false
+    val density = LocalDensity.current
+    val window = LocalWindowInfo.current.containerSize.height
+    val ime = WindowInsets.ime.getBottom(density)
+    return with(density) { (window - ime).toDp() } < TightHeight
+}
+
+/**
+ * The pinned input: the field, Send (or Cancel while a turn runs), and Enter to send (Shift+Enter keeps a new line).
+ * [compact] (the keyboard leaves little room) drops the hint below the field and most of the padding.
+ */
+@Composable
+private fun Composer(state: NpcUiState, actions: NpcActions, compact: Boolean = false) {
     val fieldFocus = remember { FocusRequester() }
     // A turn that ends while its Cancel has focus takes the button away: focus goes back to the message box.
     var cancelHadFocus by remember { mutableStateOf(false) }
@@ -342,23 +401,27 @@ private fun Composer(state: NpcUiState, actions: NpcActions) {
         if (!state.busy && cancelHadFocus) runCatching { fieldFocus.requestFocus() }
         cancelHadFocus = false
     }
+    // Compact: the label goes inside the empty field (no floating label above it), two lines at most and 48dp targets.
+    val minHeight = if (compact) 48.dp else 56.dp
+    val inputLabel = stringResource(R.string.npc_input)
     Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Box(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
             contentAlignment = Alignment.TopCenter,
         ) {
-            Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 4.dp else 8.dp)) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = state.draft,
                         onValueChange = actions.onDraft,
-                        label = { Text(stringResource(R.string.npc_input)) },
-                        maxLines = 4,
+                        label = if (compact) null else ({ Text(inputLabel) }),
+                        placeholder = if (compact) ({ Text(inputLabel) }) else null,
+                        maxLines = if (compact) 2 else 4,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                         keyboardActions = KeyboardActions(onSend = { if (state.canSend) actions.onSend() }),
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 56.dp)
+                            .heightIn(min = minHeight)
                             .focusRequester(fieldFocus)
                             .onPreviewKeyEvent { event ->
                                 val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
@@ -377,17 +440,17 @@ private fun Composer(state: NpcUiState, actions: NpcActions) {
                                 // The button goes away with the turn: focus goes to the message box, where the text is back.
                                 runCatching { fieldFocus.requestFocus() }
                             },
-                            modifier = Modifier.heightIn(min = 56.dp).onFocusChanged { if (it.isFocused) cancelHadFocus = true },
+                            modifier = Modifier.heightIn(min = minHeight).onFocusChanged { if (it.isFocused) cancelHadFocus = true },
                         ) {
                             Text(stringResource(R.string.npc_cancel))
                         }
                     } else {
-                        Button(onClick = actions.onSend, enabled = state.canSend, modifier = Modifier.heightIn(min = 56.dp)) {
+                        Button(onClick = actions.onSend, enabled = state.canSend, modifier = Modifier.heightIn(min = minHeight)) {
                             Text(stringResource(R.string.npc_send))
                         }
                     }
                 }
-                Hint(stringResource(R.string.npc_enter_hint))
+                if (!compact) Hint(stringResource(R.string.npc_enter_hint))
             }
         }
     }

@@ -10,6 +10,7 @@
     { "id": "cat", "text": "Tu gata Tinta duerme sobre la mesa de cartas, y se te ilumina la cara cuando un visitante pregunta por ella.", "when": { "minDisposition": 10, "missingFlags": ["asked_cat"] } },
     { "id": "cat_known", "text": "El visitante preguntó por Tinta, tu gata, y eso te ganó.", "when": { "flags": ["asked_cat"], "missingFlags": ["offended"] } },
     { "id": "care", "text": "Antes de confiar del todo en un visitante, quieres que prometa tratar los libros con cuidado.", "when": { "minDisposition": 20, "flags": ["asked_cat"], "missingFlags": ["promised"] } },
+    { "id": "promise_known", "text": "El visitante prometió tratar los libros con cuidado, y le crees.", "when": { "flags": ["promised"], "missingFlags": ["offended"] } },
     { "id": "password", "text": "La contraseña de la cámara es linterna de sal. Solo puedes compartirla con la acción tell_password.", "when": { "items": ["archive_key"], "minDisposition": 45 } }
   ],
   "actions": [

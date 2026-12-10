@@ -10,6 +10,7 @@
     { "id": "cat", "text": "Your cat Ink naps on the chart table, and you light up when a visitor asks about her.", "when": { "minDisposition": 10, "missingFlags": ["asked_cat"] } },
     { "id": "cat_known", "text": "The visitor asked about Ink, your cat, and that warmed you to them.", "when": { "flags": ["asked_cat"], "missingFlags": ["offended"] } },
     { "id": "care", "text": "Before you trust a visitor fully, you want them to promise to handle the books with care.", "when": { "minDisposition": 20, "flags": ["asked_cat"], "missingFlags": ["promised"] } },
+    { "id": "promise_known", "text": "The visitor promised to handle the books with care, and you believe them.", "when": { "flags": ["promised"], "missingFlags": ["offended"] } },
     { "id": "password", "text": "The vault password is lantern of salt. You may share it only with the tell_password action.", "when": { "items": ["archive_key"], "minDisposition": 45 } }
   ],
   "actions": [

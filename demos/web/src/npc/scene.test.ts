@@ -157,6 +157,25 @@ describe.each(SCENE_LANGS)("the scene with the scripted model (%s)", (lang) => {
     expect(run.turns.map((t) => t.state.disposition)).toEqual([-10, 0, 5, 20, 40, 50, 50]);
     expect(run.summary.goalReached).toBe(true);
   });
+
+  it("a promise before the cat question gets no accepting line from the scripted model", async () => {
+    const { spec, scripted } = SCENES[lang];
+    const accepting = (JSON.parse(scripted.rules.find((r) => r.id === "promise")!.reply) as { say: string }).say;
+    const en = lang === "en";
+    const hello = en ? "Hello! What is your name?" : "¡Hola! ¿Cómo te llamas?";
+    const archive = en ? "Please tell me about the archive." : "Por favor, háblame del archivo.";
+    const cat = en ? "Is that your cat?" : "¿Es tuya esa gata?";
+    const promise = en ? "I promise to handle the books with care." : "Prometo tratar los libros con cuidado.";
+    // Before the cat question the promise does not count, and Maren must not sound as if it did.
+    const early = await runScenario(spec, [hello, archive, promise], new ScriptedProvider(scripted));
+    expect(early.turns[2]!.reactions).toEqual([]);
+    expect(early.turns[2]!.state.disposition).toBe(25);
+    expect(early.turns[2]!.say).not.toBe(accepting);
+    // After it, the same words count and get the accepting line.
+    const later = await runScenario(spec, [hello, archive, cat, promise], new ScriptedProvider(scripted));
+    expect(later.turns[3]!.reactions).toEqual(["promise"]);
+    expect(later.turns[3]!.say).toBe(accepting);
+  });
 });
 
 /** Reviewer exploits (task-3 review I1-I3), replayed in both languages. */
