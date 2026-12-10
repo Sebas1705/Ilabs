@@ -84,11 +84,11 @@ The upstream address is a constant of the contract, so a fake Gemini cannot be p
 
 ## Deploy (owner only)
 
-Nothing here is automated and no agent has deployed it. You need a Cloudflare account and a Gemini API key kept in Doppler. Never paste the key in a terminal history, a file or a chat.
+Nothing here is automated. You need a Cloudflare account and a Gemini API key kept in Doppler. Never paste the key in a terminal history, a file or a chat.
 
 1. **Create the Doppler project** `ilabs` (it does not exist by default) with a config of your choice, and add the secret `GEMINI_API_KEY` by typing its value in the Doppler dashboard, not in a shell.
 2. **Sign in once**: `pnpm dlx wrangler@4.162.0 login` (browser flow).
-3. **Set the two variables** in `wrangler.jsonc` (they are not secrets): `GEMINI_MODEL` (the Gemini model name) and `ALLOWED_ORIGINS` (comma-separated exact origins such as `https://example.test`, no wildcard, no trailing slash; list `http://localhost:5173` explicitly if you want local development to work). Both ship unedited and fail closed: with an empty `GEMINI_MODEL` every valid request answers `503` without calling Gemini, and with the `ALLOWED_ORIGINS` placeholder no browser origin is allowed.
+3. **Check the two variables** in `wrangler.jsonc` (they are not secrets): `GEMINI_MODEL` (the Gemini model name) and `ALLOWED_ORIGINS` (comma-separated exact origins such as `https://example.test`, no wildcard, no trailing slash). They ship as `gemini-2.5-flash` and `http://localhost:5173`, which allows local development only: add the origin of any page you publish. An empty `GEMINI_MODEL` makes every valid request answer `503` without calling Gemini.
 4. **Deploy first**: `pnpm dlx wrangler@4.162.0 deploy` creates the Worker `ilabs-gateway` and prints the `workers.dev` URL, which is the demos' endpoint (`VITE_GATEWAY_ENDPOINT` in the web demo, the endpoint field in the Android demo). Without the key it answers `503`, so this first deploy is safe. The order matters: `secret put` on a Worker that does not exist yet asks for confirmation interactively, and that prompt cannot be answered when the key is piped in.
 5. **Store the key as a Worker secret**, fed from Doppler so the value is never printed:
 
@@ -103,4 +103,4 @@ To rotate the key, put the new one in Doppler and repeat step 5. To take the Wor
 
 ## Not verified
 
-Neither the author nor the automated checks made a real Gemini call or deployed this Worker to Cloudflare: those are your steps, and the first live call is the first time the Gemini request and response mapping meets the real service. Also unverified: the behavior of Cloudflare's own rate limiting and what Gemini actually answers (latency, quotas, content). The contract scripts the network, the clock and Gemini; this package is verified against that script by the tests and by `smoke`. The author did not run `wrangler dev` (including the `--var ALLOWED_ORIGINS:...` command above, whose value contains colons) or `wrangler deploy --dry-run`, because no Wrangler was installed and nothing was online: run each once before you rely on them.
+No real Gemini call has been made, so the first live call is the first time the Gemini request and response mapping, and the model name in `wrangler.jsonc`, meet the real service. The Worker has been deployed to Cloudflare once without a key, and answered as the contract says (`503`, `403` for another origin, CORS preflight, `400`, `404`); the automated checks never deploy. Also unverified: the behavior of Cloudflare's own rate limiting and what Gemini actually answers (latency, quotas, content). The contract scripts the network, the clock and Gemini; this package is verified against that script by the tests and by `smoke`. `wrangler dev` (including the `--var ALLOWED_ORIGINS:...` command above, whose value contains colons) has not been run: try it once before you rely on it.
